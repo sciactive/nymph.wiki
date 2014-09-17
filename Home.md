@@ -6,11 +6,11 @@ This wiki is the main source of technical documentation for developing with (and
 
 ## Setting up a Nymph Application
 
-For a step by step guide to setting up Nymph on your own server, visit the [[Setup Guide|SetupGuide]].
+For a step by step guide to setting up Nymph on your own server, visit the [[Setup Guide|Setup-Guide]].
 
 ## Technical Documentation
 
-The technical documentation on this wiki is accessible through the [[Technical Documentation Index|Docs]].
+The technical documentation on this wiki is accessible through the [[Technical Documentation Index|Technical-Documentation]].
 
 ## Contacting the Developers
 
