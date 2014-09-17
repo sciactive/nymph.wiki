@@ -107,7 +107,8 @@ require 'examples/Todo.php';
 ```
 or
 ```php
-// This way can be done before you set up Nymph. RequirePHP will run it as soon as Nymph is available.
+// This way can be done before you set up Nymph.
+// RequirePHP will run it as soon as Nymph is available.
 $require(array('Nymph'), function(){
 	require 'examples/Employee.php';
 	require 'examples/Todo.php';
