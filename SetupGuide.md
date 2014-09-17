@@ -1,5 +1,3 @@
-[[_TOC_]]
-
 ## Database Setup
 
 Before you can set up Nymph, you must create a database for it. You can use either MySQL or PostgreSQL. Make sure that your database is accessible from the server which will be running Nymph. You don't need to create any tables in the database, since Nymph will do that for you.
