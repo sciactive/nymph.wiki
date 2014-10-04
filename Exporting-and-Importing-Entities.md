@@ -8,7 +8,8 @@ The entity manager has the following methods for exporting and importing entitie
 
 <div dir="rtl">Exporting and Importing Entities</div>
 ```php
-@set_time_limit(3600); // Make sure the script doesn't terminate before the entities are exported/imported.
+// Make sure the script doesn't terminate before the entities are exported/imported.
+@set_time_limit(3600);
 
 // Export entities to a file.
 $nymph->export($filename);
