@@ -1,5 +1,13 @@
 The technical documentation covers how to interact with Nymph once it is already set up. If you haven't set up Nymph yet, you can read through the [[Setup Guide]].
 
+## Sections
+
+- [[Creating Entities]]
+- [[Entity Class]]
+- [[Entity Querying]]
+- [[Exporting and Importing Entities]]
+- [[UIDs]]
+
 ## Introduction
 
 Nymph database abstraction for PHP and JavaScript. Data in Nymph is based on objects called entities. An entity is an object which can hold any type of data available in PHP (except resources), including other entities. All entity classes (and therefore all entities) inherit the `Entity` class. Using Nymph to store data has several benefits for both developers and site operators.
@@ -19,11 +27,3 @@ Entities are organized with tags. For example, if an entity represents a blog po
 When selecting entities with Nymph, the class used to retrieve them must be specified, or the `Entity` class will be used, and the `Entity` table will be searched. If an entity is referenced in another entity's variable, the class is saved along with the GUID. When this variable is accessed later, Nymph will retrieve the referenced entity using the saved class.
 
 > :warning: Caution: When changing an entity's class name, any entities referencing it must be resaved after setting the reference again using the new class name.
-
-## Sections
-
-- [[Creating Entities]]
-- [[Entity Class]]
-- [[Entity Querying]]
-- [[Exporting and Importing Entities]]
-- [[UIDs]]
