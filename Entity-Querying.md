@@ -72,7 +72,7 @@ So putting it all together, you can specify any of the options, and any number o
 
 <div dir="rtl">Getting Entities by Querying</div>
 ```php
-// Get all entities using the entity class.
+// Get all entities using the Entity class.
 $entities = $nymph->getEntities();
 
 // Get only the first entity.
@@ -167,7 +167,7 @@ $entities = $nymph->getEntities(
   );
 ```
 ```js
-// Get all entities using the entity class.
+// Get all entities using the Entity class.
 var entitiesPromise = Nymph.getEntities();
 
 // Get only the first entity.
