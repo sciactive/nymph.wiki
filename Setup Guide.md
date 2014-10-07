@@ -4,12 +4,12 @@ Before you can set up Nymph, you must create a database for it. You can use eith
 
 ## Configuration
 
-Locate the `conf/config.php` file, and either edit it or duplicate it and edit the copy. This file should contain something similar to this:
+Locate the `examples/config.php` file, and copy it into the conf folder. This file should contain something similar to this:
 
 ```php
 // Nymph's configuration.
 
-$nymph_config = include(dirname(__FILE__).DIRECTORY_SEPARATOR.'defaults.php');
+$nymph_config = include(dirname(__FILE__).DIRECTORY_SEPARATOR.'../conf/defaults.php');
 
 $nymph_config->MySQL->database['value'] = 'nymph_test';
 $nymph_config->MySQL->user['value'] = 'nymph_test';
@@ -87,7 +87,7 @@ require 'src/Nymph.php';
 $require('NymphConfig', array(), function(){
   // Here is where you can select different configurations for production, dev, and testing.
   // We'll just keep it simple for this example.
-  return include 'conf/config.php';
+  return include 'examples/config.php';
 });
 ```
 
@@ -102,16 +102,16 @@ When using Nymph, you will surely be writing your own classes to extend `Entity`
 ```php
 // This way must be done after you set up Nymph in your container.
 $nymph = $require('Nymph');
-require 'examples/Employee.php';
-require 'examples/Todo.php';
+require 'examples/classes/Employee.php';
+require 'examples/classes/Todo.php';
 ```
 or
 ```php
 // This way can be done before you set up Nymph.
 // RequirePHP will run it as soon as Nymph is available.
 $require(array('Nymph'), function(){
-	require 'examples/Employee.php';
-	require 'examples/Todo.php';
+	require 'examples/classes/Employee.php';
+	require 'examples/classes/Todo.php';
 });
 ```
 
@@ -156,10 +156,9 @@ Now you are ready to load Nymph in your JavaScript.
 
 ## Requirements
 
-Nymph requires jQuery and JavaScript Promises. Promise objects may already be supported in your target browsers, but if they aren't, you can use the polyfill from promisejs.org to add support.
+Nymph requires JavaScript Promises. Promise objects may already be supported in your target browsers, but if they aren't, you can use the polyfill from promisejs.org to add support.
 
 ```html
-<script src="lib/jquery-1.7.2.min.js"></script>
 <script type="text/javascript">
   (function(){
     var s = document.createElement("script"); s.setAttribute("src", "https://www.promisejs.org/polyfills/promise-5.0.0.min.js");
@@ -210,8 +209,8 @@ Include the main Nymph JS file and the Entity JS file.
 And lastly, include all your custom classes. These correspond to the ones you included in PHP. Again, in this example, we'll include the ones from the code examples.
 
 ```html
-<script src="examples/Employee.js"></script>
-<script src="examples/Todo.js"></script>
+<script src="examples/classes/Employee.js"></script>
+<script src="examples/classes/Todo.js"></script>
 ```
 
 Now, you can begin using Nymph in JavaScript.
