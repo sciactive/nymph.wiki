@@ -86,8 +86,8 @@ Include the main Nymph file, and set up your configuration module in your Requir
 require 'src/Nymph.php';
 $require('NymphConfig', array(), function(){
   // Here is where you can select different configurations for production, dev, and testing.
-  // We'll just keep it simple for this example.
-  return include 'examples/config.php';
+  // We'll just keep it simple for this example and use the one you placed in conf/.
+  return include 'conf/config.php';
 });
 ```
 
