@@ -5,6 +5,7 @@ The technical documentation covers how to interact with Nymph once it is already
 - [[Creating Entities]]
 - [[Entity Class]]
 - [[Entity Querying]]
+- [[Extending the Entity Class]]
 - [[Exporting and Importing Entities]]
 - [[UIDs]]
 
