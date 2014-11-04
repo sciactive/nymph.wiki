@@ -182,3 +182,24 @@ catsPromise.then(function(cats){
   Nymph.sort(cats, 'name', caseSensitive, reverse);
 });
 ```
+
+Client side Nymph entities can use the `serverCall` JavaScript method to call methods on a server side representation of the entity. This allows you to use a method that isn't yet, or won't be, implemented on the client side. `serverCall` expects three parameters: method, params, dontUpdateAfterCall. "method" is the name of the method to call on the server side object. "params" is an array of the parameters to pass to the method. You can use the `arguments` object for this, and it will be converted to a real array. "dontUpdateAfterCall", if set to true, will cause the method to not update itself with the returned server side representation.
+
+Normally, when you use this method, just before the promise is fulfilled, the entity's data will be replaced with that of the entity on the server side after the method was run. This will cause any awoken entities in the data of your entity to be replaced with sleeping entities, so you will have to run `readyAll` again. If you know that the server side method will not change any of the data on the entity, you can set "dontUpdateAfterCall" to true.
+
+<div dir="rtl">Server Side Methods</div>
+```js
+todo.serverCall('archive', []).then(function(success){
+  if (!success)
+    alert("Couldn't archive "+todo.get('name'));
+}, function(errObj){
+  alert("Error: "+errObj.textStatus+"\nCouldn't archive "+todo.get('name'));
+});
+
+// You can also create a shortcut function to do the same thing in your class prototype.
+// You can see this actually done in the class definition in examples/classes/Todo.js
+Todo.prototype.archive = function(){
+  return Todo.serverCall('archive', arguments);
+};
+todo.archive().then(/* ... */);
+```
