@@ -68,3 +68,5 @@ echo $entity->foo->bar; // Outputs 'It works!'.
 > :warning: Caution: Since the referenced entity's class name is stored in the reference on the parent entity and used to retrieve the referenced entity using the same class, if you change the class name in an update, you need to reassign the referenced entity and save the parent.
 
 When an entity is loaded, it does not request its referenced entities from Nymph. This is done the first time the variable/array is accessed. The referenced entity is then stored in a cache, so if it is altered elsewhere, then accessed again through the variable, the changes will not be there. Therefore, you should take great care when accessing entities from multiple variables. If you might be using a referenced entity again later in the code execution (after some other processing occurs), it's recommended to call `clearCache` in PHP or `refresh` in JavaScript.
+
+In JavaScript, the `readyAll` method can be used to awaken all sleeping references in the entity's data. This is the most convenient way to do this, since, unlike in PHP, the sleeping reference can't just be loaded when it is first accessed.
