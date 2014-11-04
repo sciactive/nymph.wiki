@@ -187,6 +187,8 @@ Client side Nymph entities can use the `serverCall` JavaScript method to call me
 
 Normally, when you use this method, just before the promise is fulfilled, the entity's data will be replaced with that of the entity on the server side after the method was run. This will cause any awoken entities in the data of your entity to be replaced with sleeping entities, so you will have to run `readyAll` again. If you know that the server side method will not change any of the data on the entity, you can set "dontUpdateAfterCall" to true.
 
+In order to be called from the client side, the method must be listed in the `clientEnabledMethods` property in the PHP class. This guards against a user submitting tailored AJAX calls to perform potentially dangerous tasks on the server side. If the method is not listed, the AJAX request will fail with a 403 Forbidden status.
+
 <div dir="rtl">Server Side Methods</div>
 ```js
 todo.serverCall('archive', []).then(function(success){
