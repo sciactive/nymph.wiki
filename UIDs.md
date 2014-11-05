@@ -12,6 +12,8 @@ Nymph has the following methods for handling UIDs:
 
 <div dir="rtl">Using UIDs</div>
 ```php
+$nymph = RPHP::_('Nymph');
+
 // Create a new entity.
 $entity = Post::factory();
 
