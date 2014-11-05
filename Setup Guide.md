@@ -75,8 +75,6 @@ Nymph uses [RequirePHP](https://github.com/sciactive/requirephp) for service loc
 require("require.php");
 ```
 
-> :information_source: Hint: You can create more than one Nymph instance by creating more RequirePHP containers.
-
 ## Loading the Nymph Object
 
 Include the main Nymph file, and set up your configuration module in the RequirePHP container.
