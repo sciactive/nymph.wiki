@@ -72,6 +72,8 @@ So putting it all together, you can specify any of the options, and any number o
 
 <div dir="rtl">Getting Entities by Querying</div>
 ```php
+$nymph = RPHP::_('Nymph');
+
 // Get all entities using the Entity class.
 $entities = $nymph->getEntities();
 
