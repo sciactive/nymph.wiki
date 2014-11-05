@@ -69,39 +69,32 @@ Now you can start writing the PHP file that will load Nymph.
 
 ## Requirements
 
-Nymph uses [RequirePHP](https://github.com/sciactive/requirephp) for service location. You don't have to use RequirePHP in your project, but you do have to create a container for Nymph to use. Include the `require.php` file, and instantiate your container.
+Nymph uses [RequirePHP](https://github.com/sciactive/requirephp) for service location. You don't have to use RequirePHP in your project, but Nymph requires it. Include the `require.php` file.
 
 ```php
 require("require.php");
-$require = new RequirePHP();
 ```
 
 > :information_source: Hint: You can create more than one Nymph instance by creating more RequirePHP containers.
 
 ## Loading the Nymph Object
 
-Include the main Nymph file, and set up your configuration module in your RequirePHP container.
+Include the main Nymph file, and set up your configuration module in the RequirePHP container.
 
 ```php
 require 'src/Nymph.php';
-$require('NymphConfig', array(), function(){
+RPHP::_('NymphConfig', array(), function(){
   // Here is where you can select different configurations for production, dev, and testing.
   // We'll just keep it simple for this example and use the one you placed in conf/.
   return include 'conf/config.php';
 });
 ```
 
-If your RequirePHP container is named `$require`, Nymph will automatically load itself as the module "Nymph" in that container. If your container has another name, you must setup Nymph yourself with `setupNymph`.
-
-```php
-setupNymph($yourRequirePHPContainer);
-```
-
 When using Nymph, you will surely be writing your own classes to extend `Entity`. You will need to load these classes before you can start using them. In this example, we'll include the ones from the code examples. This **must** be done after loading Nymph for the first time, since that will load the `Entity` class for you to extend. There are two ways to do this:
 
 ```php
 // This way must be done after you set up Nymph in your container.
-$nymph = $require('Nymph');
+$nymph = RPHP::_('Nymph');
 require 'examples/classes/Employee.php';
 require 'examples/classes/Todo.php';
 ```
@@ -109,7 +102,7 @@ or
 ```php
 // This way can be done before you set up Nymph.
 // RequirePHP will run it as soon as Nymph is available.
-$require(array('Nymph'), function(){
+RPHP::_(array('Nymph'), function(){
 	require 'examples/classes/Employee.php';
 	require 'examples/classes/Todo.php';
 });
@@ -127,7 +120,7 @@ $newEntity->start_date = time();
 $newEntity->save();
 
 // Retrieve an entity.
-$entity = $require('Nymph')->getEntity(
+$entity = RPHP::_('Nymph')->getEntity(
     array('class' => Employee),
     array('&',
       'tag' => array('employee')
@@ -140,7 +133,7 @@ $entity = $require('Nymph')->getEntity(
 Once you've loaded Nymph, you can set up a REST endpoint for the Nymph JavaScript object. You do this using the NymphREST module.
 
 ```php
-$NymphREST = $require('NymphREST');
+$NymphREST = RPHP::_('NymphREST');
 
 if (in_array($_SERVER['REQUEST_METHOD'], array('PUT', 'DELETE'))) {
 	parse_str(file_get_contents("php://input"), $args);
