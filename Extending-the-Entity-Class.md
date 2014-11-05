@@ -91,3 +91,15 @@ The `info` method in PHP is used to provide information about an entity. The sta
 - url_list - The URL where this object, and others like it, can be found. (E.g., to a list of users.)
 - icon - The class to apply for an icon representing this object. (Generally a Font Awesome or Bootstrap class.)
 - image - The URL to an image representing this object.
+
+The `$clientEnabledMethods` property in PHP determines which methods can be called from the client side using `serverCall`. In the JavaScript class, the `return this.serverCall('archive', arguments);` statement takes advantage of this feature.
+
+In JavaScript, AMD modules for Nymph entities are named with the "Nymph" prefix. Our example is named "NymphTodo" by the `define('NymphTodo', ['NymphEntity'], factory);` statement.
+
+If you need access to the Nymph object in JavaScript, you must change three lines:
+- `define('NymphTodo', ['NymphEntity'], factory);`
+  - `define('NymphTodo', ['NymphEntity', 'Nymph'], factory);`
+- `factory(Entity);`
+  - `factory(Entity, Nymph);`
+- `}(function(Entity){`
+  - `}(function(Entity, Nymph){`
