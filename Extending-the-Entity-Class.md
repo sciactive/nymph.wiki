@@ -1,6 +1,5 @@
 To create a new type of data object in Nymph, you extend the `Entity` class. This is similar to creating a new table in a relational database. If you are going to use the class on the client side, you also need to create a corresponding JavaScript class. Below are two examples, one in PHP, and one in JavaScript. A more in depth explanation follows the examples.
 
-
 <div dir="rtl">Extending Entity in PHP</div>
 ```php
 /**
@@ -96,10 +95,18 @@ The `$clientEnabledMethods` property in PHP determines which methods can be call
 
 In JavaScript, AMD modules for Nymph entities are named with the "Nymph" prefix. Our example is named "NymphTodo" by the `define('NymphTodo', ['NymphEntity'], factory);` statement.
 
-If you need access to the Nymph object in JavaScript, you must change three lines:
-- `define('NymphTodo', ['NymphEntity'], factory);`
-  - `define('NymphTodo', ['NymphEntity', 'Nymph'], factory);`
+If you need access to the Nymph object in your JavaScript class, you must change three lines:
+- `define('NymphMyClass', ['NymphEntity'], factory);`
+  - `define('NymphMyClass', ['NymphEntity', 'Nymph'], factory);`
 - `factory(Entity);`
   - `factory(Entity, Nymph);`
 - `}(function(Entity){`
   - `}(function(Entity, Nymph){`
+
+In JavaScript, it is impossible to determine which class an object is an instance of programmatically, so we include the name of the class on the class itself. It's the `class: 'Todo',` line.
+
+The `archive` method is an example of how you add custom methods to a class. This particular method is available both in PHP and JavaScript via `serverCall`.
+
+Unfortunately, there are a lot of places where you need to place your class name ("Todo" in this case) in JavaScript. You can use a case sensitive search/replace feature on the Todo class code.
+
+Eventually, we will include a code generator tool which will generate both classes for you. Until then, we can pretend we're in the early days, [when men were men and wrote their own device drivers](http://en.wikiquote.org/wiki/Linus_Torvalds).
