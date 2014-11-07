@@ -72,7 +72,7 @@ Now you can start writing the PHP file that will load Nymph.
 Nymph uses [RequirePHP](https://github.com/sciactive/requirephp) for service location. You don't have to use RequirePHP in your project, but Nymph requires it. Include the `require.php` file.
 
 ```php
-require("require.php");
+require 'require.php';
 ```
 
 ## Loading the Nymph Object
