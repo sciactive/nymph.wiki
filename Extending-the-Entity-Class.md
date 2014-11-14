@@ -76,9 +76,9 @@ class Todo extends Entity {
 
 In both cases, defaults are set in the constructor. In this case, the 'todo' tag is added, and the 'done' property is set to false.
 
-The first difference between the two version to take note is the order of the statements in the constructor. In the PHP class, `parent::__construct($id);` comes at the end of the constructor. This is necessary because any defaults set before this call will be overwritten by the parent constructor loading the entity. In the JavaScript class, `this.constructor.call(this, id);` comes at the beginning of the constructor. This is necessary because the class variables are set by the Entity class's constructor. Also, defaults will be overwritten when the AJAX call completes, meaning it is fine to set them after the parent constructor.
+The first difference between the two versions to take note is the order of the statements in the constructor. In the PHP class, `parent::__construct($id);` comes at the end of the constructor. This is necessary because any defaults set before this call will be overwritten by the parent constructor loading the entity. In the JavaScript class, `this.constructor.call(this, id);` comes at the beginning of the constructor. This is necessary because the class variables are set by the Entity class's constructor. Also, defaults will be overwritten when the AJAX call completes, meaning it is fine to set them after the parent constructor.
 
-In both cases, the etype is set to "todo". The etype of an entity (particularly the one on the PHP class) determines which table the entity will be placed in. When you search for an entity, you give Nymph a class name. Nymph will use that class's etype to determine which table to search for entities. If you don't provide a class name, the `Entity` class and the "entity" etype will be used.
+In both cases, the etype is set to "todo". The etype of an entity (specifically the one on the PHP class) determines which table the entity will be placed in. When you search for an entity, you give Nymph a class name. Nymph will use that class's etype to determine which table to search for entities. If you don't provide a class name, the `Entity` class and the "entity" etype will be used.
 
 The `info` method in PHP is used to provide information about an entity. The standard pieces of information an entity can provide are:
 
