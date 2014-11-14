@@ -93,16 +93,16 @@ When using Nymph, you will surely be writing your own classes to extend `Entity`
 ```php
 // This way must be done after you set up Nymph in your container.
 $nymph = RPHP::_('Nymph');
-require 'examples/classes/Employee.php';
-require 'examples/classes/Todo.php';
+require 'examples/employee/Employee.php';
+require 'examples/todo/Todo.php';
 ```
 or
 ```php
 // This way can be done before you set up Nymph.
 // RequirePHP will run it as soon as Nymph is available.
 RPHP::_(array('Nymph'), function(){
-	require 'examples/classes/Employee.php';
-	require 'examples/classes/Todo.php';
+	require 'examples/employee/Employee.php';
+	require 'examples/todo/Todo.php';
 });
 ```
 
@@ -200,8 +200,8 @@ Include the main Nymph JS file and the Entity JS file.
 And lastly, include all your custom classes. These correspond to the ones you included in PHP. Again, in this example, we'll include the ones from the code examples.
 
 ```html
-<script src="examples/classes/Employee.js"></script>
-<script src="examples/classes/Todo.js"></script>
+<script src="examples/employee/Employee.js"></script>
+<script src="examples/todo/Todo.js"></script>
 ```
 
 Now, you can begin using Nymph in JavaScript.
