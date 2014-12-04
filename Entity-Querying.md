@@ -61,7 +61,9 @@ isset | A name. | True if the named variable exists and is not null. | array('&'
 data | An array with a name, then value. | True if the named variable is defined and equal. | array('&', 'data' => array('foo', false)) | $entity->foo = 0;
 strict | An array with a name, then value. | True if the named variable is defined and identical. | array('&', 'strict' => array('foo', 0)) | $entity->foo = 0;
 array | An array with a name, then value. | True if the named variable is an array containing the value. Uses `inArray`. | array('&', 'array' => array('foo', 'bar')) | $entity->foo = array('bar', 'baz');
-match | An array with a name, then regular expression. | True if the named variable matches. Uses `preg_match`. | array('&', 'match' => array('foo', '/bar/')) | $entity->foo = 'foobarbaz';
+match | An array with a name, then regular expression. | True if the named variable matches. Uses preg_match(). More powerful than "pmatch" but slower. Must be surrounded by "/" delimiters. | array('&', 'match' => array('foo', '/(ba(r|z))+/')) | $entity->foo = 'foobarbaz';
+pmatch | An array with a name, then regular expression. | True if the named variable matches. Uses POSIX RegExp. Case sensitive. Faster than "match". Must *not* be surrounded by any delimiters. | array('&', 'match' => array('foo', 'bar.*z')) | $entity->foo = 'foobarbaz';
+like | An array with a name, then pattern. | True if the named variable matches. Uses % for variable length wildcard and _ for single character wildcard. | array('&', 'match' => array('foo', 'f%bar_az')) | $entity->foo = 'foobarbaz';
 gt | An array with a name, then value. | True if the named variable is greater than the value. | array('&', 'gt' => array('foo', 5)) | $entity->foo = 6;
 gte | An array with a name, then value. | True if the named variable is greater than or equal to the value. | array('&', 'gte' => array('foo', 6)) | $entity->foo = 6;
 lt | An array with a name, then value. | True if the named variable is less than the value. | array('&', 'lt' => array('foo', 7)) | $entity->foo = 6;
