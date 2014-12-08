@@ -163,9 +163,9 @@ $entities = $nymph->getEntities(
         array('name', 'Clark'),
         array('name', 'James')
       ),
-      'match' => array(
-        array('name', '/Chris(topher)?/'),
-        array('name', '/Ja(ke|cob)/')
+      'pmatch' => array(
+        array('name', 'Chris(topher)?'),
+        array('name', 'Ja(ke|cob)')
       )
     )
   );
@@ -258,9 +258,9 @@ var entitiesPromise = Nymph.getEntities(
         ['name', 'Clark'],
         ['name', 'James']
       ],
-      'match': [
-        ['name', '/Chris(topher)?/'],
-        ['name', '/Ja(ke|cob)/']
+      'pmatch': [
+        ['name', 'Chris(topher)?'],
+        ['name', 'Ja(ke|cob)']
       ]
     }
   );
