@@ -1,6 +1,6 @@
 The real power behind Nymph is the entity querying system. After all, what's the use of having complex data and relationships if you can't find them?
 
-The simplest way to get an entity is usually its factory static method. The `Entity` class, and probably most other classes that extend it, expect a GUID as an argument. However, the author of an entity's class can use whatever they like as arguments. For example, the `user` class in 2be takes either a GUID or a username. Usually the method will return a brand new entity if the queried entity is not found.
+The simplest way to get an entity is usually its factory static method. The `Entity` class's factory method expects a GUID as an argument. However, the author of an entity's class can use whatever they like as arguments. For example, the `User` class in 2be takes either a GUID or a username. The method will return a brand new entity if the queried entity is not found.
 
 > :information_source: Tip: If you're using a user provided value as the GUID, casting it to an `int` will ensure it is evaluated as a GUID. Also, non-numeric values will be evaluated as 0, resulting in a new entity, since no entity has GUID 0. Then you can determine if it was found by checking that guid is set.
 
@@ -10,11 +10,11 @@ The simplest way to get an entity is usually its factory static method. The `Ent
 $baz = FoobarBaz::factory((int) $_REQUEST['id']);
 
 if (!isset($baz->guid)) {
-  echo 'The specified baz cannot be found!';
+  echo 'The specified Foobar Baz cannot be found!';
   return;
 }
 
-// When selecting a user in 2be, you can use a GUID or a username.
+// When selecting a user (which is a class that extends Entity) in 2be, you can use a GUID or a username.
 $cronUser = User::factory('cron');
 if (!isset($cronUser->guid)) {
   echo 'Can\'t find the cron user! Have you created one yet?';
@@ -22,7 +22,7 @@ if (!isset($cronUser->guid)) {
 }
 
 // If the script made it to this point, both $baz and $cronUser were found!
-echo 'Hooray! I found the baz you wanted and the cron user!';
+echo 'Hooray! I found the Foobar Baz you wanted and the cron user!';
 ```
 
 The really powerful way of querying entities is Nymph's `getEntities` and `getEntity` methods.
