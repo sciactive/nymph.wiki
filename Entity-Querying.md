@@ -76,74 +76,74 @@ So putting it all together, you can specify any of the options, and any number o
 ```php
 $nymph = RPHP::_('Nymph');
 
-// Get all entities using the Entity class.
+// Get all entities using the Entity class. (The class determines the database table.)
 $entities = $nymph->getEntities();
 
-// Get only the first entity.
+// Get only the first entity using the Entity class.
 $entity = $nymph->getEntity();
 
-// Get the last entity.
-$entity = $nymph->getEntity(array('reverse' => true));
+// Get the last FoobarBaz entity.
+$entity = $nymph->getEntity(array('class' => FoobarBaz, 'reverse' => true));
 
-// Get all baz entities, using the FoobarBaz class.
+// Get all baz tagged entities, using the FoobarBaz class.
 $entities = $nymph->getEntities(
     array('class' => FoobarBaz),
     array('&',
-      'tag' => array('foobar', 'baz')
+      'tag' => 'baz'
     )
   );
 
-// Get the five newest baz entities.
+// Get the five newest bar and baz tagged entities.
 $entities = $nymph->getEntities(
     array('class' => FoobarBaz, 'reverse' => true, 'limit' => 5),
     array('&',
-      'tag' => array('foobar', 'baz')
+      'tag' => array('bar', 'baz')
     )
   );
 
-// Get baz entities with names.
+// Get baz tagged entities with names.
 $entities = $nymph->getEntities(
     array('class' => FoobarBaz),
     array('&',
-      'tag' => array('foobar', 'baz'),
+      'tag' => 'baz',
       'isset' => 'name'
     )
   );
 
-// Get baz entities without names.
+// Get baz tagged entities without names.
 $entities = $nymph->getEntities(
     array('class' => FoobarBaz),
     array('&',
-      'tag' => array('foobar', 'baz'),
+      'tag' => 'baz',
       '!isset' => 'name'
     )
   );
 
-// Get baz entities with either first names or last names.
+// Get baz tagged entities with either first names or last names.
 $entities = $nymph->getEntities(
     array('class' => FoobarBaz),
     array('&',
-      'tag' => array('foobar', 'baz')
+      'tag' => 'baz'
     ),
     array('|',
       'isset' => array('first_name', 'last_name')
     )
   );
 
-// Get baz entities created since yesterday.
+// Get baz tagged entities created since yesterday.
 $entities = $nymph->getEntities(
     array('class' => FoobarBaz),
     array('&',
-      'tag' => array('foobar', 'baz'),
+      'tag' => 'baz',
       'gt' => array('cdate', strtotime('-1 day'))
     )
   );
 
-// Get baz entities with names, who either make not greater than 8 dollars pay or are under 22.
+// Get baz tagged entities with names, who either make not greater than 8 dollars pay or are under 22.
 $entities = $nymph->getEntities(
     array('class' => FoobarBaz),
     array('&',
-      'tag' => array('foobar', 'baz'),
+      'tag' => 'baz',
       'isset' => 'name'
     ),
     array('!|', // at least one must be false
@@ -152,11 +152,11 @@ $entities = $nymph->getEntities(
     )
   );
 
-// Get baz entities named Clark, James, Chris, Christopher, Jake, or Jacob.
+// Get baz tagged entities named Clark, James, Chris, Christopher, Jake, or Jacob.
 $entities = $nymph->getEntities(
     array('class' => FoobarBaz),
     array('&',
-      'tag' => array('foobar', 'baz')
+      'tag' => 'baz'
     ),
     array('|',
       'strict' => array(
@@ -171,74 +171,74 @@ $entities = $nymph->getEntities(
   );
 ```
 ```js
-// Get all entities using the Entity class.
+// Get all entities using the Entity class. (The class determines the database table.)
 var entitiesPromise = Nymph.getEntities();
 
-// Get only the first entity.
+// Get only the first entity using the Entity class.
 var entityPromise = Nymph.getEntity();
 
-// Get the last entity.
-var entityPromise = Nymph.getEntity({'reverse': true});
+// Get the last FoobarBaz entity.
+var entityPromise = Nymph.getEntity({'class': 'FoobarBaz', 'reverse': true});
 
-// Get all baz entities, using the FoobarBaz class.
+// Get all baz tagged entities, using the FoobarBaz class.
 var entitiesPromise = Nymph.getEntities(
     {'class': 'FoobarBaz'},
     {'type': '&',
-      'tag': ['foobar', 'baz']
+      'tag': 'baz'
     }
   );
 
-// Get the five newest baz entities.
+// Get the five newest bar and baz tagged entities.
 var entitiesPromise = Nymph.getEntities(
     {'class': 'FoobarBaz', 'reverse': true, 'limit': 5},
     {'type': '&',
-      'tag': ['foobar', 'baz']
+      'tag': ['bar', 'baz']
     }
   );
 
-// Get baz entities with names.
+// Get baz tagged entities with names.
 var entitiesPromise = Nymph.getEntities(
     {'class': 'FoobarBaz'},
     {'type': '&',
-      'tag': ['foobar', 'baz'],
+      'tag': 'baz',
       'isset': 'name'
     }
   );
 
-// Get baz entities without names.
+// Get baz tagged entities without names.
 var entitiesPromise = Nymph.getEntities(
     {'class': 'FoobarBaz'},
     {'type': '&',
-      'tag': ['foobar', 'baz'],
+      'tag': 'baz',
       '!isset': 'name'
     }
   );
 
-// Get baz entities with either first names or last names.
+// Get baz tagged entities with either first names or last names.
 var entitiesPromise = Nymph.getEntities(
     {'class': 'FoobarBaz'},
     {'type': '&',
-      'tag': ['foobar', 'baz']
+      'tag': 'baz'
     },
     {'type': '|',
       'isset': ['first_name', 'last_name']
     }
   );
 
-// Get baz entities created since yesterday.
+// Get baz tagged entities created since yesterday.
 var entitiesPromise = Nymph.getEntities(
     {'class': 'FoobarBaz'},
     {'type': '&',
-      'tag': ['foobar', 'baz'],
+      'tag': 'baz',
       'gt': ['cdate', Math.round((new Date()).getTime() / 1000) - 86400]
     }
   );
 
-// Get baz entities with names, who either make not greater than 8 dollars pay or are under 22.
+// Get baz tagged entities with names, who either make not greater than 8 dollars pay or are under 22.
 var entitiesPromise = Nymph.getEntities(
     {'class': 'FoobarBaz'},
     {'type': '&',
-      'tag': ['foobar', 'baz'],
+      'tag': 'baz',
       'isset': 'name'
     },
     {'type': '!|', // at least one must be false
@@ -247,11 +247,11 @@ var entitiesPromise = Nymph.getEntities(
     }
   );
 
-// Get baz entities named Clark, James, Chris, Christopher, Jake, or Jacob.
+// Get baz tagged entities named Clark, James, Chris, Christopher, Jake, or Jacob.
 var entitiesPromise = Nymph.getEntities(
     {'class': 'FoobarBaz'},
     {'type': '&',
-      'tag': ['foobar', 'baz']
+      'tag': 'baz'
     },
     {'type': '|',
       'strict': [
