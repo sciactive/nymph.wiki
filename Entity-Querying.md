@@ -82,7 +82,7 @@ $entities = $nymph->getEntities();
 // Get only the first entity using the Entity class.
 $entity = $nymph->getEntity();
 
-// Get the last FoobarBaz entity.
+// Get the latest FoobarBaz entity.
 $entity = $nymph->getEntity(array('class' => FoobarBaz, 'reverse' => true));
 
 // Get all baz tagged entities, using the FoobarBaz class.
@@ -177,7 +177,7 @@ var entitiesPromise = Nymph.getEntities();
 // Get only the first entity using the Entity class.
 var entityPromise = Nymph.getEntity();
 
-// Get the last FoobarBaz entity.
+// Get the latest FoobarBaz entity.
 var entityPromise = Nymph.getEntity({'class': 'FoobarBaz', 'reverse': true});
 
 // Get all baz tagged entities, using the FoobarBaz class.
