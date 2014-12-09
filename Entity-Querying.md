@@ -74,6 +74,8 @@ lt | An array with a name, then value. | True if the named variable is less than
 lte | An array with a name, then value. | True if the named variable is less than or equal to the value. | array('&', 'lte' => array('foo', 6)) | $entity->foo = 6;
 ref | An array with a name, then either a entity, or a GUID. | True if the named variable is the entity or an array containing the entity. | array('&', 'ref' => array('foo', 12)) | $entity->foo = Entity::factory(12);
 
+## Querying Examples
+
 So putting it all together, you can specify any of the options, and any number of selectors to find the exact entities you want.
 
 <div dir="rtl">Getting Entities by Querying</div>
