@@ -1,5 +1,7 @@
 The real power behind Nymph is the entity querying system. After all, what's the use of having complex data and relationships if you can't find them?
 
+## Factory Method
+
 The simplest way to get an entity is usually its factory static method. The `Entity` class's factory method expects a GUID as an argument. However, the author of an entity's class can use whatever they like as arguments. For example, the `User` class in 2be takes either a GUID or a username. The method will return a brand new entity if the queried entity is not found.
 
 > :information_source: Tip: If you're using a user provided value as the GUID, casting it to an `int` will ensure it is evaluated as a GUID. Also, non-numeric values will be evaluated as 0, resulting in a new entity, since no entity has GUID 0. Then you can determine if it was found by checking that guid is set.
@@ -24,6 +26,8 @@ if (!isset($cronUser->guid)) {
 // If the script made it to this point, both $baz and $cronUser were found!
 echo 'Hooray! I found the Foobar Baz you wanted and the cron user!';
 ```
+
+## Nymph's Query Language
 
 The really powerful way of querying entities is Nymph's `getEntities` and `getEntity` methods.
 
