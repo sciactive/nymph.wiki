@@ -80,7 +80,8 @@ So putting it all together, you can specify any of the options, and any number o
 
 <div dir="rtl">Getting Entities by Querying</div>
 ```js
-// Get all entities using the Entity class. (The class determines the database table.)
+// Get all entities using the Entity class. (The class determines the
+// database table.)
 var entitiesPromise = Nymph.getEntities();
 
 // Get only the first entity using the Entity class.
@@ -143,7 +144,8 @@ var entitiesPromise = Nymph.getEntities(
     }
   );
 
-// Get baz tagged entities with names, who either make not greater than 8 dollars pay or are under 22.
+// Get baz tagged entities with names, who either make not greater than
+// 8 dollars pay or are under 22.
 var entitiesPromise = Nymph.getEntities(
     {'class': 'FoobarBaz'},
     {'type': '&',
@@ -156,7 +158,8 @@ var entitiesPromise = Nymph.getEntities(
     }
   );
 
-// Get baz tagged entities named Clark, James, Chris, Christopher, Jake, or Jacob.
+// Get baz tagged entities named Clark, James, Chris, Christopher,
+// Jake, or Jacob.
 var entitiesPromise = Nymph.getEntities(
     {'class': 'FoobarBaz'},
     {'type': '&',
@@ -177,7 +180,8 @@ var entitiesPromise = Nymph.getEntities(
 ```php
 $nymph = RPHP::_('Nymph');
 
-// Get all entities using the Entity class. (The class determines the database table.)
+// Get all entities using the Entity class. (The class determines
+// the database table.)
 $entities = $nymph->getEntities();
 
 // Get only the first entity using the Entity class.
@@ -240,7 +244,8 @@ $entities = $nymph->getEntities(
     )
   );
 
-// Get baz tagged entities with names, who either make not greater than 8 dollars pay or are under 22.
+// Get baz tagged entities with names, who either make not greater
+// than 8 dollars pay or are under 22.
 $entities = $nymph->getEntities(
     array('class' => FoobarBaz),
     array('&',
@@ -253,7 +258,8 @@ $entities = $nymph->getEntities(
     )
   );
 
-// Get baz tagged entities named Clark, James, Chris, Christopher, Jake, or Jacob.
+// Get baz tagged entities named Clark, James, Chris, Christopher,
+// Jake, or Jacob.
 $entities = $nymph->getEntities(
     array('class' => FoobarBaz),
     array('&',
