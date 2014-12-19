@@ -2,7 +2,7 @@ As mentioned before, entities are organized using tags. To add, remove, and chec
 
 <div dir="rtl">Manipulating Entity Tags</div>
 ```php
-$entity = Entity::factory();
+$entity = \Nymph\Entity::factory();
 
 $entity->addTag('com_foobar', 'foo', 'bar');
 $entity->hasTag('foo'); // True
@@ -24,8 +24,8 @@ To clear the cache of referenced entities, so that the next time one is accessed
 
 <div dir="rtl">Clearing the Reference Entity Cache</div>
 ```php
-$entity = Entity::factory();
-$entity->foo = Entity::factory();
+$entity = \Nymph\Entity::factory();
+$entity->foo = \Nymph\Entity::factory();
 $entity->foo->bar = 'Old value.';
 $entity->foo->save();
 $entity->save();
@@ -54,7 +54,7 @@ Much like clearing the entity cache, you may need to refresh the entity's own da
 
 <div dir="rtl">Refreshing an Entity's Data</div>
 ```php
-$entity = Entity::factory();
+$entity = \Nymph\Entity::factory();
 $entity->foo = 'Old value.';
 $entity->save();
 
@@ -71,7 +71,7 @@ As you've already seen in the examples, to save an entity, use the `save` method
 
 <div dir="rtl">Different Ways of Saving and Deleting Entities</div>
 ```php
-$entity = Entity::factory();
+$entity = \Nymph\Entity::factory();
 
 // Save the entity.
 $entity->save();
@@ -117,8 +117,8 @@ Several methods are provided by entities to find and compare them with other dat
 
 <div dir="rtl">Comparing Entities</div>
 ```php
-$entity = Entity::factory(35); // Assuming this entity exists.
-$entity2 = Entity::factory(35);
+$entity = \Nymph\Entity::factory(35); // Assuming this entity exists.
+$entity2 = \Nymph\Entity::factory(35);
 $entity->is($entity2); // True
 
 $array = array('foo' => null, 'bar' => $entity);
