@@ -6,7 +6,7 @@ To create a new type of data object in Nymph, you extend the `Entity` class. Thi
  * @property string $name The todo's text.
  * @property bool $done Whether it's done.
  */
-class Todo extends Entity {
+class Todo extends \Nymph\Entity {
 	const etype = 'todo';
 	public $clientEnabledMethods = array('archive');
 
@@ -67,7 +67,9 @@ class Todo extends Entity {
 		}
 	};
 	for (var p in thisClass) {
-		Todo.prototype[p] = thisClass[p];
+		if (thisClass.hasOwnProperty(p)) {
+			Todo.prototype[p] = thisClass[p];
+		}
 	}
 
 	return Todo;
