@@ -3,13 +3,13 @@ To create an entity, you can call the `factory` static method of an entity's cla
 <div dir="rtl">Creating an Entity</div>
 ```php
 // Using the Entity class.
-$newEntity = Entity::factory();
+$newEntity = \Nymph\Entity::factory();
 
 // Using a custom class.
 $blogPost = BlogPost::factory();
 
 // Using the regular instantiation method.
-$definitelyEntityClass = new Entity();
+$definitelyEntityClass = new \Nymph\Entity();
 
 // Check that the entity is new.
 if (isset($newEntity->guid))
@@ -33,8 +33,8 @@ Be very cautious when saving an entity in another entity's variable. If the refe
 
 <div dir="rtl">Saving a Referenced Entity the Wrong Way</div>
 ```php
-$entity = Entity::factory();
-$entity->foo = Entity::factory();
+$entity = \Nymph\Entity::factory();
+$entity->foo = \Nymph\Entity::factory();
 
 $entity->save(); // foo hasn't been saved yet!
 
@@ -50,8 +50,8 @@ echo $entity->foo->bar; // Outputs nothing.
 ```
 <div dir="rtl">Saving a Referenced Entity the Right Way</div>
 ```php
-$entity = Entity::factory();
-$entity->foo = Entity::factory();
+$entity = \Nymph\Entity::factory();
+$entity->foo = \Nymph\Entity::factory();
 
 $entity->foo->bar = 'It works!';
 $entity->foo->save(); // Saving the referenced entity first! :)
