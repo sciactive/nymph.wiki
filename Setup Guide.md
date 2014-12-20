@@ -4,23 +4,24 @@ Before you can set up Nymph, you must create a database for it. You can use eith
 
 ## Configuration
 
-Locate the `examples/config.php` file, and copy it into the conf folder. This file should contain something similar to this:
+Create a new `config.php` file and put something like this in it:
 
 ```php
 // Nymph's configuration.
 
-$nymph_config = include(dirname(__FILE__).DIRECTORY_SEPARATOR.'../conf/defaults.php');
+$nymph_config = include('vendor/sciactive/nymph/conf/defaults.php');
 
-$nymph_config->MySQL->database['value'] = 'nymph_test';
-$nymph_config->MySQL->user['value'] = 'nymph_test';
-$nymph_config->MySQL->password['value'] = 'omgomg';
+$nymph_config->MySQL->host['value'] = '127.0.0.1';
+$nymph_config->MySQL->database['value'] = 'yourdatabase';
+$nymph_config->MySQL->user['value'] = 'youruser';
+$nymph_config->MySQL->password['value'] = 'yourpassword';
 
 return $nymph_config;
 ```
 
 > :information_source: Hint: You can create separate config files for production, development, and testing, and load the proper one with the same code depending on your environment.
 
-By default, Nymph will use the MySQL driver. If you're using MySQL, you can edit the values already there. If you're using PostgreSQL instead, you must insert the following lines:
+By default, Nymph will use the MySQL driver. If you're using MySQL, you can edit the values already there. If you're using PostgreSQL instead, you must use the following lines:
 
 ```php
 $nymph_config->driver['value'] = 'PostgreSQL';
@@ -57,10 +58,10 @@ return (object) array(
 $nymph_config->MySQL->host['value'] = 'yourmysqlhost.domain';
 ```
 
-If you're using PostgreSQL, your RegExp queries will be greatly improved if you can install the [PL/Perl Procedural Language](http://www.postgresql.org/docs/9.1/static/plperl.html). If you can't install it, you must turn the feature off to prevent errors, by adding this line:
+If you're using PostgreSQL, your PCRE RegExp queries will be greatly improved if you can install the [PL/Perl Procedural Language](http://www.postgresql.org/docs/9.1/static/plperl.html). If you can install it, you can turn the feature on, by adding this line:
 
 ```php
-$nymph_config->use_plperl['value'] = false;
+$nymph_config->use_plperl['value'] = true;
 ```
 
 Now you can start writing the PHP file that will load Nymph.
@@ -69,41 +70,38 @@ Now you can start writing the PHP file that will load Nymph.
 
 ## Requirements
 
-Nymph uses [RequirePHP](https://github.com/sciactive/requirephp) for service location. You don't have to use RequirePHP in your project, but Nymph requires it. Include the `require.php` file.
+If you are using Composer, it will download all the necessary requirements, and you can use the `vendor/autoload.php` file it creates to include everything you need.
+
+Nymph uses [RequirePHP](https://github.com/sciactive/requirephp) for service location. So if you're not using Composer, you must include the `R.php` file.
 
 ```php
-require 'require.php';
+require 'requirephp/src/R.php';
 ```
 
 ## Loading the Nymph Object
 
-Include the main Nymph file, and set up your configuration module in the RequirePHP container.
+If you are not using Composer's `autoload.php`, you can use Nymph's `autoload.php`.
 
 ```php
-require 'src/Nymph.php';
-RPHP::_('NymphConfig', array(), function(){
+require 'nymph/src/autoload.php';
+```
+
+Set up your configuration module in the RequirePHP container.
+
+```php
+\SciActive\R::_('NymphConfig', array(), function(){
   // Here is where you can select different configurations for production, dev, and testing.
-  // We'll just keep it simple for this example and use the one you placed in conf/.
-  return include 'conf/config.php';
+  // We'll just keep it simple for this example and use the one you already created.
+  return include 'config.php';
 });
 ```
 
-When using Nymph, you will surely be writing your own classes to extend `Entity`. You will need to load these classes before you can start using them. In this example, we'll include the ones from the code examples. This **must** be done after loading Nymph for the first time, since that will load the `Entity` class for you to extend. There are two ways to do this:
+When using Nymph, you will surely be writing your own classes to extend `Entity`. You will need to load these classes before you can start using them. In this example, we'll include the ones from the examples in the repository. It will also be easier to use `Nymph` instead of `\Nymph\Nymph` with a `use` statement.
 
 ```php
-// This way must be done after you set up Nymph in your container.
-$nymph = RPHP::_('Nymph');
-require 'examples/employee/Employee.php';
-require 'examples/todo/Todo.php';
-```
-or
-```php
-// This way can be done before you set up Nymph.
-// RequirePHP will run it as soon as Nymph is available.
-RPHP::_(array('Nymph'), function(){
-	require 'examples/employee/Employee.php';
-	require 'examples/todo/Todo.php';
-});
+use Nymph\Nymph as Nymph;
+require 'nymph/examples/employee/Employee.php';
+require 'nymph/examples/todo/Todo.php';
 ```
 
 Now, you can begin using Nymph in PHP.
@@ -118,7 +116,7 @@ $newEntity->start_date = time();
 $newEntity->save();
 
 // Retrieve an entity.
-$entity = RPHP::_('Nymph')->getEntity(
+$entity = Nymph::getEntity(
     array('class' => Employee),
     array('&',
       'tag' => array('employee')
@@ -128,10 +126,10 @@ $entity = RPHP::_('Nymph')->getEntity(
 
 ## Setting Up a Nymph REST Endpoint
 
-Once you've loaded Nymph, you can set up a REST endpoint for the Nymph JavaScript object. You do this using the NymphREST module.
+Once you've loaded Nymph, you can set up a REST endpoint for the Nymph JavaScript object. You do this using the REST class.
 
 ```php
-$NymphREST = RPHP::_('NymphREST');
+$NymphREST = new \Nymph\REST();
 
 if (in_array($_SERVER['REQUEST_METHOD'], array('PUT', 'DELETE'))) {
 	parse_str(file_get_contents("php://input"), $args);
@@ -193,15 +191,15 @@ Or, if you aren't using RequireJS, set up your configuration in a global variabl
 Include the main Nymph JS file and the Entity JS file.
 
 ```html
-<script src="src/Nymph.js"></script>
-<script src="src/Entity.js"></script>
+<script src="vendor/sciactive/nymph/src/Nymph.js"></script>
+<script src="vendor/sciactive/nymph/src/Entity.js"></script>
 ```
 
 And lastly, include all your custom classes. These correspond to the ones you included in PHP. Again, in this example, we'll include the ones from the code examples.
 
 ```html
-<script src="examples/employee/Employee.js"></script>
-<script src="examples/todo/Todo.js"></script>
+<script src="vendor/sciactive/nymph/examples/employee/Employee.js"></script>
+<script src="vendor/sciactive/nymph/examples/todo/Todo.js"></script>
 ```
 
 Now, you can begin using Nymph in JavaScript.
@@ -237,7 +235,7 @@ require(['NymphEmployee'], function(Employee){
   // more code
 });
 
-require(['Nymph', 'NymphEmployee'], function(Nymph){
+require(['Nymph', 'NymphEmployee'], function(Nymph, Employee){
   Nymph.getEntity({"class":"Employee"}, {"type":"&","tag":["employee"]}).then(function(entity){
     // more code
   });
