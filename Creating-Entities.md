@@ -43,7 +43,7 @@ $entity->foo->save();
 
 $guid = $entity->guid;
 unset($entity);
-$entity = $nymph->getEntity($guid);
+$entity = \Nymph\Nymph::getEntity($guid);
 
 isset($entity->foo->guid); // False
 echo $entity->foo->bar; // Outputs nothing.
@@ -59,7 +59,7 @@ $entity->save(); // now foo has been saved.
 
 $guid = $entity->guid;
 unset($entity);
-$entity = $nymph->getEntity($guid);
+$entity = \Nymph\Nymph::getEntity($guid);
 
 isset($entity->foo->guid); // True
 echo $entity->foo->bar; // Outputs 'It works!'.
