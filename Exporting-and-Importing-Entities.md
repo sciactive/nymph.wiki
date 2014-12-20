@@ -11,16 +11,16 @@ The entity manager has the following methods for exporting and importing entitie
 // Make sure the script doesn't terminate before the entities are exported/imported.
 @set_time_limit(3600);
 
-$nymph = RPHP::_('Nymph');
+use Nymph\Nymph as Nymph;
 
 // Export entities to a file.
-$nymph->export($filename);
+Nymph::export($filename);
 
 // Export entities to the client.
-$nymph->exportPrint();
+Nymph::exportPrint();
 
 // Import entities from a file.
-$nymph->import($filename);
+Nymph::import($filename);
 ```
 
 The format of an entity export file is simple, and readable by all drivers. The file extension, NEX, stands for Nymph Entity eXchange. Here is an example of an exported entity file.
