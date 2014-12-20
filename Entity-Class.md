@@ -30,9 +30,9 @@ $entity->foo->bar = 'Old value.';
 $entity->foo->save();
 $entity->save();
 
-$entity = $nymph->getEntity($entity->guid);
+$entity = \Nymph\Nymph::getEntity($entity->guid);
 
-$instOfFoo = $nymph->getEntity($entity->foo->guid);
+$instOfFoo = \Nymph\Nymph::getEntity($entity->foo->guid);
 $instOfFoo->bar = 'New value.';
 $instOfFoo->save();
 
@@ -58,7 +58,7 @@ $entity = \Nymph\Entity::factory();
 $entity->foo = 'Old value.';
 $entity->save();
 
-$instOfEnt = $nymph->getEntity($entity->guid);
+$instOfEnt = \Nymph\Nymph::getEntity($entity->guid);
 $instOfEnt->foo = 'New value.';
 $instOfEnt->save();
 
@@ -76,14 +76,14 @@ $entity = \Nymph\Entity::factory();
 // Save the entity.
 $entity->save();
 // or
-$nymph->saveEntity($entity);
+\Nymph\Nymph::saveEntity($entity);
 
 // Delete the entity.
 $entity->delete();
 // or
-$nymph->deleteEntity($entity);
+\Nymph\Nymph::deleteEntity($entity);
 // or
-$nymph->deleteEntityById($entity->guid);
+\Nymph\Nymph::deleteEntityById($entity->guid);
 ```
 ```js
 var entity = new Entity();
@@ -145,7 +145,7 @@ Nymph provides three methods to sort entities. Each one uses a different method 
 
 <div dir="rtl">Sorting Entities</div>
 ```php
-$cats = $nymph->getEntities(
+$cats = \Nymph\Nymph::getEntities(
     array('class' => FoobarCategory),
     array('&',
       'tag' => array('foobar', 'category')
@@ -156,11 +156,11 @@ $caseSensitive = false;
 $reverse = false;
 
 // Sort categories hierarchically by their name.
-$nymph->hsort($cats, 'name', 'parent', $caseSensitive, $reverse);
+\Nymph\Nymph::hsort($cats, 'name', 'parent', $caseSensitive, $reverse);
 // Sort categories by their parent's name.
-$nymph->psort($cats, 'name', 'parent', $caseSensitive, $reverse);
+\Nymph\Nymph::psort($cats, 'name', 'parent', $caseSensitive, $reverse);
 // Sort categories by their name.
-$nymph->sort($cats, 'name', $caseSensitive, $reverse);
+\Nymph\Nymph::sort($cats, 'name', $caseSensitive, $reverse);
 ```
 ```js
 var catsPromise = Nymph.getEntities(
