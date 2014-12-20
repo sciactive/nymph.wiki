@@ -178,20 +178,20 @@ var entitiesPromise = Nymph.getEntities(
   );
 ```
 ```php
-$nymph = RPHP::_('Nymph');
+use Nymph\Nymph as Nymph;
 
 // Get all entities using the Entity class. (The class determines
 // the database table.)
-$entities = $nymph->getEntities();
+$entities = Nymph::getEntities();
 
 // Get only the first entity using the Entity class.
-$entity = $nymph->getEntity();
+$entity = Nymph::getEntity();
 
 // Get the latest FoobarBaz entity.
-$entity = $nymph->getEntity(array('class' => FoobarBaz, 'reverse' => true));
+$entity = Nymph::getEntity(array('class' => FoobarBaz, 'reverse' => true));
 
 // Get all baz tagged entities, using the FoobarBaz class.
-$entities = $nymph->getEntities(
+$entities = Nymph::getEntities(
     array('class' => FoobarBaz),
     array('&',
       'tag' => 'baz'
@@ -199,7 +199,7 @@ $entities = $nymph->getEntities(
   );
 
 // Get the five newest bar and baz tagged entities.
-$entities = $nymph->getEntities(
+$entities = Nymph::getEntities(
     array('class' => FoobarBaz, 'reverse' => true, 'limit' => 5),
     array('&',
       'tag' => array('bar', 'baz')
@@ -207,7 +207,7 @@ $entities = $nymph->getEntities(
   );
 
 // Get baz tagged entities with names.
-$entities = $nymph->getEntities(
+$entities = Nymph::getEntities(
     array('class' => FoobarBaz),
     array('&',
       'tag' => 'baz',
@@ -216,7 +216,7 @@ $entities = $nymph->getEntities(
   );
 
 // Get baz tagged entities without names.
-$entities = $nymph->getEntities(
+$entities = Nymph::getEntities(
     array('class' => FoobarBaz),
     array('&',
       'tag' => 'baz',
@@ -225,7 +225,7 @@ $entities = $nymph->getEntities(
   );
 
 // Get baz tagged entities with either first names or last names.
-$entities = $nymph->getEntities(
+$entities = Nymph::getEntities(
     array('class' => FoobarBaz),
     array('&',
       'tag' => 'baz'
@@ -236,7 +236,7 @@ $entities = $nymph->getEntities(
   );
 
 // Get baz tagged entities created since yesterday.
-$entities = $nymph->getEntities(
+$entities = Nymph::getEntities(
     array('class' => FoobarBaz),
     array('&',
       'tag' => 'baz',
@@ -246,7 +246,7 @@ $entities = $nymph->getEntities(
 
 // Get baz tagged entities with names, who either make not greater
 // than 8 dollars pay or are under 22.
-$entities = $nymph->getEntities(
+$entities = Nymph::getEntities(
     array('class' => FoobarBaz),
     array('&',
       'tag' => 'baz',
@@ -260,7 +260,7 @@ $entities = $nymph->getEntities(
 
 // Get baz tagged entities named Clark, James, Chris, Christopher,
 // Jake, or Jacob.
-$entities = $nymph->getEntities(
+$entities = Nymph::getEntities(
     array('class' => FoobarBaz),
     array('&',
       'tag' => 'baz'
