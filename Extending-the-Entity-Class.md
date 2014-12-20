@@ -8,27 +8,31 @@ To create a new type of data object in Nymph, you extend the `Entity` class. Thi
  */
 class Todo extends \Nymph\Entity {
 	const etype = 'todo';
-	public $clientEnabledMethods = array('archive');
+	protected $clientEnabledMethods = array('archive');
+	protected $whitelistData = array('name', 'done');
+	protected $protectedTags = array('archived');
+	protected $whitelistTags = array();
 
 	public function __construct($id = 0) {
-		$this->addTag('todo');
 		$this->done = false;
 		parent::__construct($id);
 	}
 
 	public function info($type) {
-		if ($type == 'name' && isset($this->name))
+		if ($type == 'name' && isset($this->name)) {
 			return $this->name;
-		elseif ($type == 'type')
+		} elseif ($type == 'type') {
 			return 'todo';
-		elseif ($type == 'types')
+		} elseif ($type == 'types') {
 			return 'todos';
+		}
 		return null;
 	}
 
 	public function archive() {
-		if ($this->hasTag('archived'))
+		if ($this->hasTag('archived')) {
 			return true;
+		}
 		$this->addTag('archived');
 		return $this->save();
 	}
@@ -48,7 +52,6 @@ class Todo extends \Nymph\Entity {
 }(function(Entity){
 	Todo = function(id){
 		this.constructor.call(this, id);
-		this.addTag('todo');
 		this.data.done = false;
 	};
 	Todo.prototype = new Entity();
