@@ -12,13 +12,13 @@ Nymph has the following methods for handling UIDs:
 
 <div dir="rtl">Using UIDs</div>
 ```php
-$nymph = RPHP::_('Nymph');
+use Nymph\Nymph as Nymph;
 
 // Create a new entity.
 $entity = Post::factory();
 
 // Now give it a more friendly ID than GUID.
-$entity->id = $nymph->newUID('Blog/Post');
+$entity->id = Nymph::newUID('Blog/Post');
 $entity->save();
 ```
 ```js
