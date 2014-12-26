@@ -121,7 +121,7 @@ $entity = \Nymph\Entity::factory(35); // Assuming this entity exists.
 $entity2 = \Nymph\Entity::factory(35);
 $entity->is($entity2); // True
 
-$array = array('foo' => null, 'bar' => $entity);
+$array = ['foo' => null, 'bar' => $entity];
 echo $entity->arraySearch($array); // Outputs 'bar'
 ```
 ```js
@@ -146,10 +146,10 @@ Nymph provides three methods to sort entities. Each one uses a different method 
 <div dir="rtl">Sorting Entities</div>
 ```php
 $cats = \Nymph\Nymph::getEntities(
-    array('class' => FoobarCategory),
-    array('&',
-      'tag' => array('foobar', 'category')
-    )
+    ['class' => FoobarCategory],
+    ['&',
+      'tag' => ['foobar', 'category']
+    ]
   );
 
 $caseSensitive = false;
