@@ -54,25 +54,25 @@ Type | Name | Description
 !& | Not And | All values in the selector must be false.
 !\| | Not Or | At least one value in the selector must be false.
 
-The subsequent members of the array are the criteria of the selector. They must be in the form `$selector['name'] = $value`, or `$selector['name'] = array($value1, $value2,...)`. They can be negated by prepending a bang (!) to the name, such as `$selector['!tag'] = 'user'`.
+The subsequent members of the array are the criteria of the selector. They must be in the form `$selector['name'] = $value`, or `$selector['name'] = [$value1, $value2,...]`. They can be negated by prepending a bang (!) to the name, such as `$selector['!tag'] = 'user'`.
 
 <div dir="rtl">Entity Selector Criteria</div>
 Name | Value | Condition | Example Selector | Matching Entity
 ---- | ----- | --------- | ---------------- | ---------------
-guid | A GUID. | True if the entity's GUID is equal. | array('&', 'guid' => 12) | $entity->guid = 12;
-tag | A tag. | True if the entity has the tag. | array('&', 'tag' => 'foobar') | $entity->addTag('foobar');
-isset | A name. | True if the named variable exists and is not null. | array('&', 'isset' => 'foo') | $entity->foo = 0;
-data | An array with a name, then value. | True if the named variable is defined and equal. | array('&', 'data' => array('foo', false)) | $entity->foo = 0;
-strict | An array with a name, then value. | True if the named variable is defined and identical. | array('&', 'strict' => array('foo', 0)) | $entity->foo = 0;
-array | An array with a name, then value. | True if the named variable is an array containing the value. Uses `inArray`. | array('&', 'array' => array('foo', 'bar')) | $entity->foo = array('bar', 'baz');
-match | An array with a name, then regular expression. | True if the named variable matches. Uses `preg_match`. More powerful than "pmatch" but slower. Must be surrounded by "/" delimiters. | array('&', 'match' => array('foo', '/(ba(r\|z))+/')) | $entity->foo = 'foobarbaz';
-pmatch | An array with a name, then regular expression. | True if the named variable matches. Uses POSIX RegExp. Case sensitive. Faster than "match". Must *not* be surrounded by any delimiters. | array('&', 'match' => array('foo', 'bar.*z')) | $entity->foo = 'foobarbaz';
-like | An array with a name, then pattern. | True if the named variable matches. Uses % for variable length wildcard and _ for single character wildcard. | array('&', 'match' => array('foo', 'f%bar_az')) | $entity->foo = 'foobarbaz';
-gt | An array with a name, then value. | True if the named variable is greater than the value. | array('&', 'gt' => array('foo', 5)) | $entity->foo = 6;
-gte | An array with a name, then value. | True if the named variable is greater than or equal to the value. | array('&', 'gte' => array('foo', 6)) | $entity->foo = 6;
-lt | An array with a name, then value. | True if the named variable is less than the value. | array('&', 'lt' => array('foo', 7)) | $entity->foo = 6;
-lte | An array with a name, then value. | True if the named variable is less than or equal to the value. | array('&', 'lte' => array('foo', 6)) | $entity->foo = 6;
-ref | An array with a name, then either a entity, or a GUID. | True if the named variable is the entity or an array containing the entity. | array('&', 'ref' => array('foo', 12)) | $entity->foo = Entity::factory(12);
+guid | A GUID. | True if the entity's GUID is equal. | ['&', 'guid' => 12] | $entity->guid = 12;
+tag | A tag. | True if the entity has the tag. | ['&', 'tag' => 'foobar'] | $entity->addTag('foobar');
+isset | A name. | True if the named variable exists and is not null. | ['&', 'isset' => 'foo'] | $entity->foo = 0;
+data | An array with a name, then value. | True if the named variable is defined and equal. | ['&', 'data' => ['foo', false]] | $entity->foo = 0;
+strict | An array with a name, then value. | True if the named variable is defined and identical. | ['&', 'strict' => ['foo', 0]] | $entity->foo = 0;
+array | An array with a name, then value. | True if the named variable is an array containing the value. Uses `inArray`. | ['&', 'array' => ['foo', 'bar']] | $entity->foo = ['bar', 'baz'];
+match | An array with a name, then regular expression. | True if the named variable matches. Uses `preg_match`. More powerful than "pmatch" but slower. Must be surrounded by "/" delimiters. | ['&', 'match' => ['foo', '/(ba(r\|z))+/']] | $entity->foo = 'foobarbaz';
+pmatch | An array with a name, then regular expression. | True if the named variable matches. Uses POSIX RegExp. Case sensitive. Faster than "match". Must *not* be surrounded by any delimiters. | ['&', 'match' => ['foo', 'bar.*z']] | $entity->foo = 'foobarbaz';
+like | An array with a name, then pattern. | True if the named variable matches. Uses % for variable length wildcard and _ for single character wildcard. | ['&', 'match' => ['foo', 'f%bar_az']] | $entity->foo = 'foobarbaz';
+gt | An array with a name, then value. | True if the named variable is greater than the value. | ['&', 'gt' => ['foo', 5]] | $entity->foo = 6;
+gte | An array with a name, then value. | True if the named variable is greater than or equal to the value. | ['&', 'gte' => ['foo', 6]] | $entity->foo = 6;
+lt | An array with a name, then value. | True if the named variable is less than the value. | ['&', 'lt' => ['foo', 7]] | $entity->foo = 6;
+lte | An array with a name, then value. | True if the named variable is less than or equal to the value. | ['&', 'lte' => ['foo', 6]] | $entity->foo = 6;
+ref | An array with a name, then either a entity, or a GUID. | True if the named variable is the entity or an array containing the entity. | ['&', 'ref' => ['foo', 12]] | $entity->foo = Entity::factory(12);
 
 ## Querying Examples
 
@@ -188,92 +188,92 @@ $entities = Nymph::getEntities();
 $entity = Nymph::getEntity();
 
 // Get the latest FoobarBaz entity.
-$entity = Nymph::getEntity(array('class' => FoobarBaz, 'reverse' => true));
+$entity = Nymph::getEntity(['class' => FoobarBaz, 'reverse' => true]);
 
 // Get all baz tagged entities, using the FoobarBaz class.
 $entities = Nymph::getEntities(
-    array('class' => FoobarBaz),
-    array('&',
+    ['class' => FoobarBaz],
+    ['&',
       'tag' => 'baz'
-    )
+    ]
   );
 
 // Get the five newest bar and baz tagged entities.
 $entities = Nymph::getEntities(
-    array('class' => FoobarBaz, 'reverse' => true, 'limit' => 5),
-    array('&',
-      'tag' => array('bar', 'baz')
-    )
+    ['class' => FoobarBaz, 'reverse' => true, 'limit' => 5],
+    ['&',
+      'tag' => ['bar', 'baz']
+    ]
   );
 
 // Get baz tagged entities with names.
 $entities = Nymph::getEntities(
-    array('class' => FoobarBaz),
-    array('&',
+    ['class' => FoobarBaz],
+    ['&',
       'tag' => 'baz',
       'isset' => 'name'
-    )
+    ]
   );
 
 // Get baz tagged entities without names.
 $entities = Nymph::getEntities(
-    array('class' => FoobarBaz),
-    array('&',
+    ['class' => FoobarBaz],
+    ['&',
       'tag' => 'baz',
       '!isset' => 'name'
-    )
+    ]
   );
 
 // Get baz tagged entities with either first names or last names.
 $entities = Nymph::getEntities(
-    array('class' => FoobarBaz),
-    array('&',
+    ['class' => FoobarBaz],
+    ['&',
       'tag' => 'baz'
-    ),
-    array('|',
-      'isset' => array('first_name', 'last_name')
-    )
+    ],
+    ['|',
+      'isset' => ['first_name', 'last_name']
+    ]
   );
 
 // Get baz tagged entities created since yesterday.
 $entities = Nymph::getEntities(
-    array('class' => FoobarBaz),
-    array('&',
+    ['class' => FoobarBaz],
+    ['&',
       'tag' => 'baz',
-      'gt' => array('cdate', strtotime('-1 day'))
-    )
+      'gt' => ['cdate', strtotime('-1 day')]
+    ]
   );
 
 // Get baz tagged entities with names, who either make not greater
 // than 8 dollars pay or are under 22.
 $entities = Nymph::getEntities(
-    array('class' => FoobarBaz),
-    array('&',
+    ['class' => FoobarBaz],
+    ['&',
       'tag' => 'baz',
       'isset' => 'name'
-    ),
-    array('!|', // at least one must be false
-      'gte' => array('age', 22),
-      'gt' => array('pay', 8)
-    )
+    ],
+    ['!|', // at least one must be false
+      'gte' => ['age', 22],
+      'gt' => ['pay', 8]
+    ]
   );
 
 // Get baz tagged entities named Clark, James, Chris, Christopher,
 // Jake, or Jacob.
 $entities = Nymph::getEntities(
-    array('class' => FoobarBaz),
-    array('&',
+    ['class' => FoobarBaz],
+    ['&',
       'tag' => 'baz'
-    ),
-    array('|',
-      'strict' => array(
-        array('name', 'Clark'),
-        array('name', 'James')
-      ),
-      'pmatch' => array(
-        array('name', 'Chris(topher)?'),
-        array('name', 'Ja(ke|cob)')
-      )
-    )
+    ],
+    ['|',
+      'strict' => [
+        ['name', 'Clark'],
+        ['name', 'James']
+      ],
+      'pmatch' => [
+        ['name', 'Chris(topher)?'],
+        ['name', 'Ja(ke|cob)']
+      ]
+    ]
   );
 ```
