@@ -34,26 +34,26 @@ You can look in the `conf/defaults.php` file to see the other configuration opti
 
 ```php
 // A top level entry, like this:
-return (object) array(
-  'cache' => array(
+return (object) [
+  'cache' => [
     'cname' => 'Cache Entities',
     'description' => 'Cache recently retrieved entities to speed up database queries. Uses more memory.',
     'value' => false,
-  ),
-);
+  ],
+];
 // Can be altered like this:
 $nymph_config->cache['value'] = true;
 
 // A lower level entry, like this:
-return (object) array(
-  'MySQL' => (object) array(
-    'host' => array(
+return (object) [
+  'MySQL' => (object) [
+    'host' => [
       'cname' => 'Host',
       'description' => 'The host on which to connect to MySQL.',
       'value' => 'localhost',
-    ),
-  ),
-);
+    ],
+  ],
+];
 // Can be altered like this:
 $nymph_config->MySQL->host['value'] = 'yourmysqlhost.domain';
 ```
@@ -89,7 +89,7 @@ require 'nymph/src/autoload.php';
 Set up your configuration module in the RequirePHP container.
 
 ```php
-\SciActive\R::_('NymphConfig', array(), function(){
+\SciActive\R::_('NymphConfig', [], function(){
   // Here is where you can select different configurations for production, dev, and testing.
   // We'll just keep it simple for this example and use the one you already created.
   return include 'config.php';
@@ -117,10 +117,10 @@ $newEntity->save();
 
 // Retrieve an entity.
 $entity = Nymph::getEntity(
-    array('class' => Employee),
-    array('&',
-      'tag' => array('employee')
-    )
+    ['class' => Employee],
+    ['&',
+      'tag' => ['employee']
+    ]
   );
 ```
 
@@ -131,7 +131,7 @@ Once you've loaded Nymph, you can set up a REST endpoint for the Nymph JavaScrip
 ```php
 $NymphREST = new \Nymph\REST();
 
-if (in_array($_SERVER['REQUEST_METHOD'], array('PUT', 'DELETE'))) {
+if (in_array($_SERVER['REQUEST_METHOD'], ['PUT', 'DELETE'])) {
 	parse_str(file_get_contents("php://input"), $args);
 	$NymphREST->run($_SERVER['REQUEST_METHOD'], $args['action'], $args['data']);
 } else {
