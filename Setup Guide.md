@@ -116,7 +116,7 @@ $newEntity->start_date = time();
 $newEntity->save();
 
 // Retrieve an entity.
-$entity = Nymph::getEntity(['class' => Employee]);
+$entity = Nymph::getEntity(['class' => Employee], ['&', 'strict' => ['name', 'John Doe']]);
 ```
 
 ## Setting Up a Nymph REST Endpoint
