@@ -116,12 +116,7 @@ $newEntity->start_date = time();
 $newEntity->save();
 
 // Retrieve an entity.
-$entity = Nymph::getEntity(
-    ['class' => Employee],
-    ['&',
-      'tag' => ['employee']
-    ]
-  );
+$entity = Nymph::getEntity(['class' => Employee]);
 ```
 
 ## Setting Up a Nymph REST Endpoint
@@ -220,7 +215,7 @@ entity.save().then(function(john){
 });
 
 // Retrieve an entity.
-Nymph.getEntity({"class":"Employee"}, {"type":"&","tag":["employee"]}).then(function(entity){
+Nymph.getEntity({"class":"Employee"}).then(function(entity){
   alert("Here's an employee: \n"+JSON.stringify(entity));
 }, function(errObj){
   alert("Uh oh, it didn't work. Here's the error: \n"+errObj.textStatus);
@@ -236,7 +231,7 @@ require(['NymphEmployee'], function(Employee){
 });
 
 require(['Nymph', 'NymphEmployee'], function(Nymph, Employee){
-  Nymph.getEntity({"class":"Employee"}, {"type":"&","tag":["employee"]}).then(function(entity){
+  Nymph.getEntity({"class":"Employee"}).then(function(entity){
     // more code
   });
 });
