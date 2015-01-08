@@ -44,7 +44,7 @@ sort | string | "cdate" | How to sort the entities. Accepts "guid", "cdate", and
 
 A plugin or Nymph driver is free to add extra options, but you should consider prepending its name to the name of the option. For example, if your plugin, EntityVersions, wants to add the option "date", it should use "EntityVersionsDate".
 
-Every argument following the options array is a selector. A selector is an associative array (object in JS) of criteria. An entity must match each selector's criteria to be returned. The first member of the array (the value at index 0, or the "type" entry in JS) is the type of selector, which determines how the criteria are matched against an entity's data.
+Every argument following the options array is a selector. A selector is an associative array (object in JS) of criteria and other selectors. An entity must match each selector's criteria to be returned. The first member of the array (the value at index 0, or the "type" entry in JS) is the type of selector, which determines how the criteria are matched against an entity's data.
 
 <div dir="rtl">Entity Selector Types</div>
 Type | Name | Description
@@ -54,7 +54,7 @@ Type | Name | Description
 !& | Not And | All values in the selector must be false.
 !\| | Not Or | At least one value in the selector must be false.
 
-The subsequent members of the array are the criteria of the selector. They must be in the form `$selector['name'] = $value`, or `$selector['name'] = [$value1, $value2,...]`. They can be negated by prepending a bang (!) to the name, such as `$selector['!tag'] = 'user'`.
+The subsequent members of the array are either more selectors or the criteria of the selector. Criteria must be in the form `['name' => $value]`, or `['name' => [$value1, $value2, ...]]`. They can be negated by prepending a bang (!) to the name, such as `['!tag' => 'user']`.
 
 <div dir="rtl">Entity Selector Criteria</div>
 Name | Value | Condition | Example Selector | Matching Entity
@@ -97,6 +97,13 @@ var entitiesPromise = Nymph.getEntities(
       'tag': 'baz'
     }
   );
+// or
+var entitiesPromise = Nymph.getEntities(
+    {'class': 'FoobarBaz'},
+    ['&',
+      {'tag': 'baz'}
+    ]
+  );
 
 // Get the five newest bar and baz tagged entities.
 var entitiesPromise = Nymph.getEntities(
@@ -122,6 +129,35 @@ var entitiesPromise = Nymph.getEntities(
       'tag': 'baz',
       '!isset': 'name'
     }
+  );
+
+// Get baz tagged entities without names or bar tagged entities with names.
+var entitiesPromise = Nymph.getEntities(
+    {'class': 'FoobarBaz'},
+    {'type': '|',
+      '1': {'type': '&',
+        'tag': 'baz',
+        '!isset': 'name'
+      },
+      '2': {'type': '&',
+        'tag': 'bar',
+        'isset': 'name'
+      }
+    }
+  );
+// or
+var entitiesPromise = Nymph.getEntities(
+    {'class': 'FoobarBaz'},
+    ['|',
+      ['&',
+        {'tag': 'baz',
+        '!isset': 'name'}
+      ],
+      ['&',
+        {'tag': 'bar',
+        'isset': 'name'}
+      ]
+    ]
   );
 
 // Get baz tagged entities with either first names or last names.
@@ -221,6 +257,21 @@ $entities = Nymph::getEntities(
     ['&',
       'tag' => 'baz',
       '!isset' => 'name'
+    ]
+  );
+
+// Get baz tagged entities without names or bar tagged entities with names.
+$entities = Nymph::getEntities(
+    ['class' => FoobarBaz],
+    ['|',
+      ['&',
+        'tag' => 'baz',
+        '!isset' => 'name'
+      ],
+      ['&',
+        'tag' => 'bar',
+        'isset' => 'name'
+      ]
     ]
   );
 
