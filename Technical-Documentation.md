@@ -3,11 +3,16 @@ The technical documentation covers how to interact with Nymph once it is already
 ## Sections
 
 - [[Creating Entities]]
-- [[Entity Class]]
 - [[Entity Querying]]
+- [[Entity Class]]
 - [[Extending the Entity Class]]
-- [[Exporting and Importing Entities]]
+
 - [[UIDs]]
+
+- [[Subscribing to Queries]]
+
+- [[Publish-Subscribe Server Setup]]
+- [[Exporting and Importing Entities]]
 
 ## Introduction
 
