@@ -74,6 +74,22 @@ lt | An array with a name, then value. | True if the named variable is less than
 lte | An array with a name, then value. | True if the named variable is less than or equal to the value. | ['&', 'lte' => ['foo', 6]] | $entity->foo = 6;
 ref | An array with a name, then either a entity, or a GUID. | True if the named variable is the entity or an array containing the entity. | ['&', 'ref' => ['foo', 12]] | $entity->foo = Entity::factory(12);
 
+## Query Results
+
+In PHP, your query will just return entities. In JavaScript, however, your query needs to be processed by the server, so the function will return a promise. You can use the `then` method on the returned promise to be notified when your query has completed.
+
+<div dir="rtl">Handling a Query</div>
+```js
+Nymph.getEntities(/* entity query here */).then(function(entities){
+    // You now have successfully retrieved some entities.
+    console.log(entities);
+}, function(errObj){
+    // An error occurred, so you've been passed an errObj. It contains some useful info:
+    console.log(errObj.status); // The HTTP status code of the AJAX response.
+    console.log(errObj.textStatus); // The text of the AJAX response.
+});
+```
+
 ## Querying Examples
 
 So putting it all together, you can specify any of the options, and any number of selectors to find the exact entities you want.
