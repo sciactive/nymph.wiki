@@ -8,13 +8,11 @@ When you make an entity query, to subscribe to that query, call `subscribe` on t
 ```js
 $scope.smiths = [];
 Nymph.getEntities({"class": 'User'}, {"type": '&', "like": ['name', '% Smith']}).subscribe(function(smiths){
-    // This function will be called once initially,
-    // then every time the query returns a different
-    // result.
-    // The updateArray function will add any newly
-    // matching entities, update any existing entities
-    // that have changed, and remove any entities that
-    // no longer match (including deleted entities).
+    // This function will be called once initially, then every time the
+    // query returns a different result.
+    // The updateArray function will add any newly matching entities,
+    // update any existing entities that have changed, and remove any
+    // entities that no longer match (including deleted entities).
     Nymph.updateArray($scope.smiths, smiths);
     $scope.$apply();
 }, function(errObj){
