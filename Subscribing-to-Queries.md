@@ -44,7 +44,7 @@ $scope.smiths = [];
 var subscription = Nymph.getEntities({"class": 'User'}, {"type": '&', "like": ['name', '% Smith']}).subscribe(function(smiths){
     Nymph.updateArray($scope.smiths, smiths);
     $scope.$apply();
-}
+});
 
 $scope.unsubscribe = function(){
     subscription.unsubscribe();
