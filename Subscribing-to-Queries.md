@@ -8,11 +8,13 @@ When you make an entity query, to subscribe to that query, call `subscribe` on t
 ```js
 $scope.smiths = [];
 Nymph.getEntities({"class": 'User'}, {"type": '&', "like": ['name', '% Smith']}).subscribe(function(smiths){
-    // This function will be called once initially, then every time the query returns
-    // a different result.
-    // The updateArray function will add any newly matching entities, update any existing
-    // entities that have changed, and remove any entities that no longer match (including
-    // deleted entities).
+    // This function will be called once initially,
+    // then every time the query returns a different
+    // result.
+    // The updateArray function will add any newly
+    // matching entities, update any existing entities
+    // that have changed, and remove any entities that
+    // no longer match (including deleted entities).
     Nymph.updateArray($scope.smiths, smiths);
     $scope.$apply();
 }, function(errObj){
@@ -20,24 +22,59 @@ Nymph.getEntities({"class": 'User'}, {"type": '&', "like": ['name', '% Smith']})
 });
 ```
 
-You can also 
+You can also receive a count of how many subscribers there are to that query.
 
-<div dir="rtl">Subscribing to a Query</div>
+<div dir="rtl">Getting Subscriber count.</div>
 ```js
-$scope.getTodos = function(archived){
-		if (subscription) {
-			subscription.unsubscribe();
-		}
-		subscription = Nymph.getEntities({"class": 'Todo'}, {"type": archived ? '&' : '!&', "tag": 'archived'}).subscribe(function(todos){
-			$scope.uiState.showArchived = archived;
-			if (todos) {
-				Nymph.updateArray($scope.todos, todos);
-				Nymph.sort($scope.todos, $scope.uiState.sort);
-			}
-			$scope.$apply();
-		}, null, function(count){
-			$scope.uiState.userCount = count;
-			$scope.$apply();
-		});
-	};
+$scope.smiths = [];
+Nymph.getEntities({"class": 'User'}, {"type": '&', "like": ['name', '% Smith']}).subscribe(function(smiths){
+    Nymph.updateArray($scope.smiths, smiths);
+    $scope.$apply();
+}, function(errObj){
+    alert("Error: "+errObj.textStatus);
+}, function(count){
+    // This function will be called each time the count of subscribers to this query changes.
+    alert("There are now "+count+" users watching the Smiths.");
+});
 ```
+
+To unsubscribe from the query, use the `unsubscribe` method on the subscription object returned by `subscribe`.
+
+<div dir="rtl">Getting Subscriber count.</div>
+```js
+$scope.smiths = [];
+var subscription = Nymph.getEntities({"class": 'User'}, {"type": '&', "like": ['name', '% Smith']}).subscribe(function(smiths){
+    Nymph.updateArray($scope.smiths, smiths);
+    $scope.$apply();
+}
+
+$scope.unsubscribe = function(){
+    subscription.unsubscribe();
+};
+```
+
+You can subscribe to changes to an entity with the `subscribe` method on the Entity object.
+
+<div dir="rtl">Subscribing to an Entity.</div>
+```js
+var subscription = smithEntity.subscribe(function(){
+    if (!smithEntity.guid) {
+        if (confirm("Someone deleted Mr. Smith! Do you want to restore him?")) {
+            smithEntity.save();
+        }
+    } else {
+        alert("Mr. Smith's entity has changed!");
+    }
+    $scope.$apply();
+}, function(errObj){
+    alert("Error: "+errObj.textStatus);
+}, function(count){
+    alert("There are now "+count+" users watching Mr. Smith.");
+});
+
+$scope.unsubscribe = function(){
+    subscription.unsubscribe();
+};
+```
+
+> :warning: Warning: Subscriptions are powerful, but can also lead to race conditions. If two clients save the same entity at the same time, whichever client's request goes through second will overwrite the changes of the first.
