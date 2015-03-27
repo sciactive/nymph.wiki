@@ -94,7 +94,7 @@ Nymph.getEntities(/* entity query here */).then(function(entities){
 
 So putting it all together, you can specify any of the options, and any number of selectors to find the exact entities you want.
 
-<div dir="rtl">Getting Entities by Querying</div>
+<div dir="rtl">Getting Entities by Querying, in JavaScript</div>
 ```js
 // Get all entities using the Entity class. (The class determines the
 // database table.)
@@ -229,6 +229,7 @@ var entitiesPromise = Nymph.getEntities(
     }
   );
 ```
+<div dir="rtl">Getting Entities by Querying, in PHP</div>
 ```php
 use Nymph\Nymph as Nymph;
 
