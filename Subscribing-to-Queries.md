@@ -24,7 +24,7 @@ Nymph.getEntities({"class": 'User'}, {"type": '&', "like": ['name', '% Smith']})
 
 You can also receive a count of how many subscribers there are to that query.
 
-<div dir="rtl">Getting Subscriber count.</div>
+<div dir="rtl">Getting Subscriber Count</div>
 ```js
 $scope.smiths = [];
 Nymph.getEntities({"class": 'User'}, {"type": '&', "like": ['name', '% Smith']}).subscribe(function(smiths){
@@ -40,7 +40,7 @@ Nymph.getEntities({"class": 'User'}, {"type": '&', "like": ['name', '% Smith']})
 
 To unsubscribe from the query, use the `unsubscribe` method on the subscription object returned by `subscribe`.
 
-<div dir="rtl">Getting Subscriber count.</div>
+<div dir="rtl">Unsubscribing From a Query</div>
 ```js
 $scope.smiths = [];
 var subscription = Nymph.getEntities({"class": 'User'}, {"type": '&', "like": ['name', '% Smith']}).subscribe(function(smiths){
@@ -55,7 +55,7 @@ $scope.unsubscribe = function(){
 
 You can subscribe to changes to an entity with the `subscribe` method on the Entity object.
 
-<div dir="rtl">Subscribing to an Entity.</div>
+<div dir="rtl">Subscribing to an Entity</div>
 ```js
 var subscription = smithEntity.subscribe(function(){
     if (!smithEntity.guid) {
