@@ -9,28 +9,30 @@ Create a new `config.php` file and put something like this in it:
 ```php
 // Nymph's configuration.
 
-$nymph_config = include('vendor/sciactive/nymph/conf/defaults.php');
-
-$nymph_config->MySQL->host['value'] = '127.0.0.1';
-$nymph_config->MySQL->database['value'] = 'yourdatabase';
-$nymph_config->MySQL->user['value'] = 'youruser';
-$nymph_config->MySQL->password['value'] = 'yourpassword';
-
-return $nymph_config;
+\Nymph\Nymph::configure([
+  'MySQL' => [
+    'host' => '127.0.0.1',
+    'database' => 'yourdatabase',
+    'user' => 'youruser',
+    'password' => 'yourpassword'
+  ]
+]);
 ```
-
-> :information_source: Hint: You can create separate config files for production, development, and testing, and load the proper one with the same code depending on your environment.
 
 By default, Nymph will use the MySQL driver. If you're using MySQL, you can edit the values already there. If you're using PostgreSQL instead, you must use the following lines:
 
 ```php
-$nymph_config->driver['value'] = 'PostgreSQL';
-$nymph_config->PostgreSQL->database['value'] = 'yourdatabase';
-$nymph_config->PostgreSQL->user['value'] = 'youruser';
-$nymph_config->PostgreSQL->password['value'] = 'yourpassword';
+\Nymph\Nymph::configure([
+  'driver' => 'PostgreSQL',
+  'PostgreSQL' => [
+    'database' => 'yourdatabase',
+    'user' => 'youruser',
+    'password' => 'yourpassword'
+  ]
+]);
 ```
 
-You can look in the `conf/defaults.php` file to see the other configuration options. Editing them is easy, if you follow this translation guide:
+You can look in the `conf/defaults.php` file in the `nymph-server` repo to see the other configuration options. Editing them is easy, if you follow this translation guide:
 
 ```php
 // A top level entry, like this:
@@ -42,7 +44,9 @@ return (object) [
   ],
 ];
 // Can be altered like this:
-$nymph_config->cache['value'] = true;
+\Nymph\Nymph::configure([
+  'cache' => true
+]);
 
 // A lower level entry, like this:
 return (object) [
@@ -55,14 +59,14 @@ return (object) [
   ],
 ];
 // Can be altered like this:
-$nymph_config->MySQL->host['value'] = 'yourmysqlhost.domain';
+\Nymph\Nymph::configure([
+  'MySQL' => [
+    'host' => 'yourmysqlhost.domain',
+  ]
+]);
 ```
 
-If you're using PostgreSQL, your PCRE RegExp queries will be greatly improved if you can install the [PL/Perl Procedural Language](http://www.postgresql.org/docs/9.1/static/plperl.html). If you can install it, you can turn the feature on, by adding this line:
-
-```php
-$nymph_config->use_plperl['value'] = true;
-```
+If you're using PostgreSQL, your PCRE RegExp queries (using the "match" criterion) will be greatly improved if you can install the [PL/Perl Procedural Language](http://www.postgresql.org/docs/9.1/static/plperl.html). If you can install it, you can turn the feature on, by setting the 'use_plperl' option to `true`.
 
 Now you can start writing the PHP file that will load Nymph.
 
@@ -72,28 +76,18 @@ Now you can start writing the PHP file that will load Nymph.
 
 If you are using Composer, it will download all the necessary requirements, and you can use the `vendor/autoload.php` file it creates to include everything you need.
 
-Nymph uses [RequirePHP](https://github.com/sciactive/requirephp) for service location. So if you're not using Composer, you must include the `R.php` file.
+Nymph uses [RequirePHP](https://github.com/sciactive/requirephp) for service location. So if you're not using Composer, you must include the `RequirePHP.php` file.
 
 ```php
-require 'requirephp/src/R.php';
+require 'requirephp/src/RequirePHP.php';
 ```
 
 ## Loading the Nymph Object
 
-If you are not using Composer's `autoload.php`, you can use Nymph's `autoload.php`.
+Load your configuration file.
 
 ```php
-require 'nymph/src/autoload.php';
-```
-
-Set up your configuration module in the RequirePHP container.
-
-```php
-\SciActive\R::_('NymphConfig', [], function(){
-  // Here is where you can select different configurations for production, dev, and testing.
-  // We'll just keep it simple for this example and use the one you already created.
-  return include 'config.php';
-});
+require 'config.php';
 ```
 
 When using Nymph, you will surely be writing your own classes to extend `Entity`. You will need to load these classes before you can start using them. In this example, we'll include the ones from the examples in the repository. It will also be easier to use `Nymph` instead of `\Nymph\Nymph` with a `use` statement.
@@ -121,7 +115,7 @@ $entity = Nymph::getEntity(['class' => Employee], ['&', 'strict' => ['name', 'Jo
 
 ## Setting Up a Nymph REST Endpoint
 
-Once you've loaded Nymph, you can set up a REST endpoint for the Nymph JavaScript object. You do this using the REST class.
+Once you've loaded Nymph, you can set up a REST endpoint for the Nymph JavaScript object. You do this using the REST class. You can see an example of a Nymph REST endpoint in the [rest.php example file](https://github.com/sciactive/nymph-examples/blob/master/examples/rest.php).
 
 ```php
 $NymphREST = new \Nymph\REST();
