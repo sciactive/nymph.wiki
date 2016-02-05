@@ -96,12 +96,8 @@ So putting it all together, you can specify any of the options, and any number o
 
 <div dir="rtl">Getting Entities by Querying, in JavaScript</div>
 ```js
-// Get all entities using the Entity class. (The class determines the
-// database table.)
-var entitiesPromise = Nymph.getEntities();
-
-// Get only the first entity using the Entity class.
-var entityPromise = Nymph.getEntity();
+// Get the first FoobarBaz entity.
+var entityPromise = Nymph.getEntity({'class': 'FoobarBaz'});
 
 // Get the latest FoobarBaz entity.
 var entityPromise = Nymph.getEntity({'class': 'FoobarBaz', 'reverse': true});
@@ -233,12 +229,8 @@ var entitiesPromise = Nymph.getEntities(
 ```php
 use Nymph\Nymph as Nymph;
 
-// Get all entities using the Entity class. (The class determines
-// the database table.)
-$entities = Nymph::getEntities();
-
-// Get only the first entity using the Entity class.
-$entity = Nymph::getEntity();
+// Get the first FoobarBaz entity.
+$entity = Nymph::getEntity(['class' => FoobarBaz]);
 
 // Get the latest FoobarBaz entity.
 $entity = Nymph::getEntity(['class' => FoobarBaz, 'reverse' => true]);
