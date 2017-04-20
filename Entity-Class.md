@@ -1,6 +1,7 @@
 As mentioned before, entities are organized using tags. To add, remove, and check tags, the methods `addTag`, `removeTag`, and `hasTag` are used, respectively. Each takes any number of tags or an array of tags as arguments.
 
 <div dir="rtl">Manipulating Entity Tags</div>
+
 ```php
 $entity = \Nymph\Entity::factory();
 
@@ -23,6 +24,7 @@ entity.hasTag('foo'); // False
 To clear the cache of referenced entities, so that the next time one is accessed it will be pulled from the database, use the `clearCache` method in PHP and the `refresh` method in JavaScript.
 
 <div dir="rtl">Clearing the Reference Entity Cache</div>
+
 ```php
 $entity = \Nymph\Entity::factory();
 $entity->foo = \Nymph\Entity::factory();
@@ -53,6 +55,7 @@ entity.refresh().then(function(entity){
 Much like clearing the entity cache, you may need to refresh the entity's own datan in PHP. Use the `refresh` method for this.
 
 <div dir="rtl">Refreshing an Entity's Data</div>
+
 ```php
 $entity = \Nymph\Entity::factory();
 $entity->foo = 'Old value.';
@@ -70,6 +73,7 @@ echo $entity->foo; // Outputs 'New value.'
 As you've already seen in the examples, to save an entity, use the `save` method. Likewise, to delete the entity, use the `delete` method. You can also call the `saveEntity`, `deleteEntity`, and `deleteEntityById` methods of Nymph. The `Entity` class uses these methods.
 
 <div dir="rtl">Different Ways of Saving and Deleting Entities</div>
+
 ```php
 $entity = \Nymph\Entity::factory();
 
@@ -116,6 +120,7 @@ Several methods are provided by entities to find and compare them with other dat
 - `arraySearch` - Search an array for the entity and return the corresponding key. Takes two arguments, the array and a boolean `$strict`. If `$strict` is false, the function uses `is` to compare, and if it's true, the function uses `equals`. This method may return 0, which evaluates to false, so you should use `inArray` if you are only checking whether the entity is in the array.
 
 <div dir="rtl">Comparing Entities</div>
+
 ```php
 $entity = \Nymph\Entity::factory(35); // Assuming this entity exists.
 $entity2 = \Nymph\Entity::factory(35);
@@ -144,6 +149,7 @@ Nymph provides three methods to sort entities. Each one uses a different method 
 - `sort` - Sort an array of entities by a specified property's value.
 
 <div dir="rtl">Sorting Entities</div>
+
 ```php
 $cats = \Nymph\Nymph::getEntities(
     ['class' => FoobarCategory],
@@ -190,6 +196,7 @@ Normally, when you use this method, just before the promise is fulfilled, the en
 In order to be called from the client side, the method must be listed in the `clientEnabledMethods` property in the PHP class. This guards against a user submitting tailored AJAX calls to perform potentially dangerous tasks on the server side. If the method is not listed, the AJAX request will fail with a 403 Forbidden status.
 
 <div dir="rtl">Server Side Methods</div>
+
 ```js
 todo.serverCall('archive', []).then(function(success){
   if (!success)
