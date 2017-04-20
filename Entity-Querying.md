@@ -7,6 +7,7 @@ The simplest way to get an entity is usually its factory static method. The `Ent
 > :information_source: Tip: If you're using a user provided value as the GUID, casting it to an `int` will ensure it is evaluated as a GUID. Also, non-numeric values will be evaluated as 0, resulting in a new entity, since no entity has GUID 0. Then you can determine if it was found by checking that guid is set.
 
 <div dir="rtl">Getting Entities Using the Factory Method in PHP</div>
+
 ```php
 // Most entities use a GUID.
 $baz = FoobarBaz::factory((int) $_REQUEST['id']);
@@ -79,6 +80,7 @@ ref | An array with a name, then either a entity, or a GUID. | True if the named
 In PHP, your query will just return entities. In JavaScript, however, your query needs to be processed by the server, so the function will return a promise. You can use the `then` method on the returned promise to be notified when your query has completed.
 
 <div dir="rtl">Handling a Query</div>
+
 ```js
 Nymph.getEntities(/* entity query here */).then(function(entities){
     // You now have successfully retrieved some entities.
@@ -95,6 +97,7 @@ Nymph.getEntities(/* entity query here */).then(function(entities){
 So putting it all together, you can specify any of the options, and any number of selectors to find the exact entities you want.
 
 <div dir="rtl">Getting Entities by Querying, in JavaScript</div>
+
 ```js
 // Get the first FoobarBaz entity.
 var entityPromise = Nymph.getEntity({'class': 'FoobarBaz'});
@@ -226,6 +229,7 @@ var entitiesPromise = Nymph.getEntities(
   );
 ```
 <div dir="rtl">Getting Entities by Querying, in PHP</div>
+
 ```php
 use Nymph\Nymph as Nymph;
 
