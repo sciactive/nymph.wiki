@@ -1,6 +1,7 @@
 To create a new type of data object in Nymph, you extend the `Entity` class. This is similar to creating a new table in a relational database. If you are going to use the class on the client side, you also need to create a corresponding JavaScript class. Below are two examples, one in PHP, and one in JavaScript. A more in depth explanation follows the examples.
 
 <div dir="rtl">Extending Entity in PHP</div>
+
 ```php
 /**
  * @property string $name The todo's text.
@@ -39,6 +40,7 @@ class Todo extends \Nymph\Entity {
 }
 ```
 <div dir="rtl">Extending Entity in JavaScript</div>
+
 ```js
 // Uses AMD or browser globals.
 (function (factory) {
