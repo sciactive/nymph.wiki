@@ -7,6 +7,7 @@ The entity manager has the following methods for exporting and importing entitie
 - `import` - Import entities from a file.
 
 <div dir="rtl">Exporting and Importing Entities</div>
+
 ```php
 // Make sure the script doesn't terminate
 // before the entities are exported/imported.
@@ -27,6 +28,7 @@ Nymph::import($filename);
 The format of an entity export file is simple, and readable by all drivers. The file extension, NEX, stands for Nymph Entity eXchange. Here is an example of an exported entity file.
 
 <div dir="rtl">Example Entity Export File</div>
+
 ```
 # Nymph Entity Exchange
 # Nymph version 1.0.0
