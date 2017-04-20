@@ -11,6 +11,7 @@ Nymph has the following methods for handling UIDs:
 - `setUID` - Set the value of a unique ID.
 
 <div dir="rtl">Using UIDs</div>
+
 ```php
 use Nymph\Nymph as Nymph;
 
