@@ -31,4 +31,4 @@ Nymph.newUID('Blog/Post').then(function(uidValue){
 });
 ```
 
-> :warning: Caution: If a UID is incremented, and the entity cannot be saved, there is no safe way to decrement the UID back to its previous value.
+> :warning: Caution: If a UID is incremented, and the entity you're using it on can't be saved, there is no safe way to decrement the UID back to its previous value.
