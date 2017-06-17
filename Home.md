@@ -12,10 +12,7 @@ For a step by step guide to setting up Nymph on your own server, visit the [[Set
 
 The technical documentation on this wiki is accessible through the [[Technical Documentation Index|Technical-Documentation]].
 
-## Contacting the Developers
-
-There are several ways to contact the Nymph developers with your questions, concerns, comments, bug reports, or feature requests.
+## Nymph Online
 
 - Nymph is part of [SciActive on Twitter](http://twitter.com/SciActive).
 - Bug reports, questions, and feature requests can be filed at the [issues page](https://github.com/sciactive/nymph/issues).
-- You can directly [email Hunter Perrin](mailto:hunter@sciactive.com), the creator of Nymph. Note that your message may be accidentally caught by the spam filter.
