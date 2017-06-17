@@ -35,6 +35,7 @@ The really powerful way of querying entities is Nymph's `getEntities` and `getEn
 The first argument to these methods is an options array. It is an associative array in PHP or an object in JS. The options array can be empty, in which case the `Entity` class will be used for returned entities. The following is a list of options which Nymph supports.
 
 <div dir="rtl">Entity Querying Options</div>
+
 Option | Type | Default | Description
 ------ | ---- | ------- | -----------
 class | string | "Entity" | The class used to create each entity. It must have a factory static method that returns a new instance.
@@ -48,6 +49,7 @@ A plugin or Nymph driver is free to add extra options, but you should consider p
 Every argument following the options array is a selector. A selector is an associative array (object in JS) of criteria and other selectors. An entity must match each selector's criteria to be returned. The first member of the array (the value at index 0, or the "type" entry in JS) is the type of selector, which determines how the criteria are matched against an entity's data.
 
 <div dir="rtl">Entity Selector Types</div>
+
 Type | Name | Description
 ---- | ---- | -----------
 & | And | All values in the selector must be true.
@@ -58,6 +60,7 @@ Type | Name | Description
 The subsequent members of the array are either more selectors or the criteria of the selector. Criteria must be in the form `['name' => $value]`, or `['name' => [$value1, $value2, ...]]`. They can be negated by prepending a bang (!) to the name, such as `['!tag' => 'user']`.
 
 <div dir="rtl">Entity Selector Criteria</div>
+
 Name | Value | Condition | Example Selector | Matching Entity
 ---- | ----- | --------- | ---------------- | ---------------
 guid | A GUID. | True if the entity's GUID is equal. | ['&', 'guid' => 12] | $entity->guid = 12;
@@ -228,6 +231,7 @@ var entitiesPromise = Nymph.getEntities(
     }
   );
 ```
+
 <div dir="rtl">Getting Entities by Querying, in PHP</div>
 
 ```php
