@@ -145,43 +145,42 @@ Nymph requires JavaScript Promises. Promise objects may already be supported in 
 </script>
 ```
 
-If you are using RequireJS, a module named 'Promise', returning the Promise class, must be present. You can add this if it is only available as a global variable.
-
-```js
-define("Promise", [], function(){
-  return Promise;
-});
-```
-
 ## Loading the Nymph Object
 
-If you are using RequireJS, set up your configuration in a module named 'NymphOptions'.
+Your configuration can be assigned to a global variable named `NymphOptions` before Nymph is loaded, or provided to Nymph later with `init`.
 
 ```html
 <script>
-  define('NymphOptions', [], function(){
-    return {
-      restURL: 'path/to/your/rest/endpoint'
-    };
-  });
-</script>
-```
-
-Or, if you aren't using RequireJS, set up your configuration in a global variable named `NymphOptions`.
-
-```html
-<script>
+  // Providing your options as a global.
   NymphOptions = {
-    restURL: 'path/to/your/rest/endpoint'
+    restURL: 'path/to/your/rest/endpoint',
+    pubsubURL: 'ws://yourwebsockethost.domain:8080',
+    rateLimit: 100
   };
 </script>
 ```
 
-Include the main Nymph JS file and the Entity JS file.
+```js
+// Providing your options directly to Nymph.
+import Nymph from "Nymph";
+import PubSub from "NymphPubSub";
+
+let NymphOptions = {
+  restURL: 'path/to/your/rest/endpoint',
+  pubsubURL: 'ws://yourwebsockethost.domain:8080',
+  rateLimit: 100
+};
+
+Nymph.init(NymphOptions);
+PubSub.init(NymphOptions);
+```
+
+Include the main Nymph JS file and the Entity JS file. You can also include the PubSub file to use PubSub features.
 
 ```html
-<script src="vendor/sciactive/nymph/src/Nymph.js"></script>
-<script src="vendor/sciactive/nymph/src/Entity.js"></script>
+<script src="vendor/sciactive/nymph/lib/Nymph.js"></script>
+<script src="vendor/sciactive/nymph/lib/Entity.js"></script>
+<script src="vendor/sciactive/nymph/lib/PubSub.js"></script>
 ```
 
 And lastly, include all your custom classes. These correspond to the ones you included in PHP. Again, in this example, we'll include the ones from the code examples.
@@ -194,40 +193,28 @@ And lastly, include all your custom classes. These correspond to the ones you in
 Now, you can begin using Nymph in JavaScript.
 
 ```js
+import Nymph from "Nymph";
+import Employee from "Employee";
+
 // Create an entity.
-var entity = new Employee();
+let entity = new Employee();
 entity.set({
   "name": "John Doe",
   "title": "Senior Person",
   "salary": 5000000,
   "start_date": (new Date().getTime()) / 1000
 });
-entity.save().then(function(john){
+entity.save().then(john => {
   alert("Yay, it worked. Here's John: \n"+JSON.stringify(john));
-}, function(errObj){
+}, errObj => {
   alert("Uh oh, it didn't work. Here's the error: \n"+errObj.textStatus);
 });
 
 // Retrieve an entity.
-Nymph.getEntity({"class":"Employee"}, {"type":"&", "strict":["name", "John Doe"]}).then(function(entity){
+Nymph.getEntity({"class": Employee.class}, {"type": "&", "strict": ["name", "John Doe"]}).then(entity => {
   alert("Here's an employee: \n"+JSON.stringify(entity));
-}, function(errObj){
+}, errObj => {
   alert("Uh oh, it didn't work. Here's the error: \n"+errObj.textStatus);
-});
-```
-
-Remember that if you use RequireJS, you'll need to wrap these statements in `require` calls. Nymph Entity class modules all have the prefix 'Nymph'.
-
-```js
-require(['NymphEmployee'], function(Employee){
-  var entity = new Employee();
-  // more code
-});
-
-require(['Nymph', 'NymphEmployee'], function(Nymph, Employee){
-  Nymph.getEntity({"class":"Employee"}).then(function(entity){
-    // more code
-  });
 });
 ```
 
