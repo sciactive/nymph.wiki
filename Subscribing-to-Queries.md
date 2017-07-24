@@ -8,7 +8,7 @@ When you make an entity query, to subscribe to that query, call `subscribe` on t
 
 ```js
 $scope.smiths = [];
-Nymph.getEntities({"class": 'User'}, {"type": '&', "like": ['name', '% Smith']}).subscribe(smiths => {
+Nymph.getEntities({"class": User.class}, {"type": '&', "like": ['name', '% Smith']}).subscribe(smiths => {
   // This function will be called once initially, then every time the
   // query returns a different result.
   // The updateArray function will add any newly matching entities,
@@ -28,7 +28,7 @@ You can also receive a count of how many subscribers there are to that query.
 
 ```js
 $scope.smiths = [];
-Nymph.getEntities({"class": 'User'}, {"type": '&', "like": ['name', '% Smith']}).subscribe(smiths => {
+Nymph.getEntities({"class": User.class}, {"type": '&', "like": ['name', '% Smith']}).subscribe(smiths => {
     Nymph.updateArray($scope.smiths, smiths);
     $scope.$apply();
 }, errObj => {
@@ -45,7 +45,7 @@ To unsubscribe from the query, use the `unsubscribe` method on the subscription 
 
 ```js
 $scope.smiths = [];
-let subscription = Nymph.getEntities({"class": 'User'}, {"type": '&', "like": ['name', '% Smith']}).subscribe(smiths => {
+let subscription = Nymph.getEntities({"class": User.class}, {"type": '&', "like": ['name', '% Smith']}).subscribe(smiths => {
     Nymph.updateArray($scope.smiths, smiths);
     $scope.$apply();
 });
