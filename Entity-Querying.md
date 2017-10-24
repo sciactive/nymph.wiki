@@ -46,7 +46,7 @@ sort | string | "cdate" | How to sort the entities. Accepts "guid", "cdate", and
 
 A plugin or Nymph driver is free to add extra options, but you should consider prepending its name to the name of the option. For example, if your plugin, EntityVersions, wants to add the option "date", it should use "entityVersionsDate".
 
-Every argument following the options parameter is a selector. A selector is an associative array (object or array in JS) of criteria and/or nested selectors. An entity must match each selector's criteria to be returned. The first member of the array (the value at index 0, or the "type" entry in JS) is the type of selector, which determines how the criteria are matched against an entity's data.
+Every argument following the options parameter is a selector. A selector is an associative array (object or array in JS) of clauses and/or nested selectors (called selector clauses). An entity must match each selector to be returned. The first member of the selector (the value at index 0, or the "type" entry in JS) is the type of selector, which determines how the clauses are matched against an entity's data.
 
 <div dir="rtl">Entity Selector Types</div>
 
@@ -57,9 +57,9 @@ Type | Name | Description
 !& | Not And | All values in the selector must be false.
 !\| | Not Or | At least one value in the selector must be false.
 
-The subsequent members of the array are either nested selectors or the criteria of the selector. Criteria must be in the form `['name' => $value]`, or `['name' => [$value1, $value2, ...]]`. They can be negated by prepending a bang (!) to the name, such as `['!tag' => 'user']`.
+The subsequent members of the array are either selector clauses or regular clauses of the selector. Regular clauses must be in the form `['name' => $value]`, or `['name' => [$value1, $value2, ...]]`. They can be negated by prepending a bang (!) to the name, such as `['!tag' => 'user']`.
 
-<div dir="rtl">Entity Selector Criteria</div>
+<div dir="rtl">Entity Selector Clauses</div>
 
 Name | Value | Condition | Example Selector | Matching Entity
 ---- | ----- | --------- | ---------------- | ---------------
@@ -77,6 +77,15 @@ gte | An array with a name, then value. | True if the named variable is greater 
 lt | An array with a name, then value. | True if the named variable is less than the value. | ['&', 'lt' => ['foo', 7]] | $entity->foo = 6;
 lte | An array with a name, then value. | True if the named variable is less than or equal to the value. | ['&', 'lte' => ['foo', 6]] | $entity->foo = 6;
 ref | An array with a name, then either a entity, or a GUID. | True if the named variable is the entity or an array containing the entity. | ['&', 'ref' => ['foo', 12]] | $entity->foo = Entity::factory(12);
+
+Any clause that accepts an array of name and value can also accept a third element. If value is null and the third element is a string, the third element will be used with PHP's strtotime function to set value to a relative timestamp. For example, the following selector will look for all entities that were created in the last day:
+
+```php
+[
+  '&',
+  'gte' => ['cdate', null, '-1 day']
+]
+```
 
 ## Query Results
 
@@ -196,7 +205,7 @@ let entitiesPromise = Nymph.getEntities(
     {'class': FoobarBaz.class},
     {'type': '&',
       'tag': 'baz',
-      'gt': ['cdate', Math.round((new Date()).getTime() / 1000) - 86400]
+      'gt': ['cdate', null, '-1 day']
     }
   );
 
@@ -310,7 +319,7 @@ $entities = Nymph::getEntities(
     ['class' => FoobarBaz],
     ['&',
       'tag' => 'baz',
-      'gt' => ['cdate', strtotime('-1 day')]
+      'gt' => ['cdate', null, '-1 day']
     ]
   );
 
