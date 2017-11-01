@@ -15,4 +15,3 @@ The technical documentation on this wiki is accessible through the [[Technical D
 ## Nymph Online
 
 - Nymph is part of [SciActive on Twitter](http://twitter.com/SciActive).
-- Bug reports, questions, and feature requests can be filed at the [issues page](https://github.com/sciactive/nymph/issues).
