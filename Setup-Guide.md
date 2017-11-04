@@ -1,8 +1,18 @@
-## Database Setup
+# App Template Setup (The easy way)
+
+You can use the app template to set up Nymph and Nymph PubSub for you. All you need to install is Docker.
+
+[Nymph App Template](https://github.com/hperrin/nymph-template)
+
+# Manual Setup (The hard way)
+
+You can manually set up Nymph if you don't want to use the app template. You need to install MySQL/PostgreSQL, PHP, an HTTP server (eg. Apache or nginx), Composer, and Node.js.
+
+### Database Setup
 
 Before you can set up Nymph, you must create a database for it. You can use either MySQL or PostgreSQL. Make sure that your database is accessible from the server which will be running Nymph. You don't need to create any tables in the database; Nymph will do that for you.
 
-## Configuration
+### Configuration
 
 Create a new `config.php` file and put something like this in it:
 
@@ -25,6 +35,7 @@ By default, Nymph will use the MySQL driver. If you're using MySQL, you can edit
 \Nymph\Nymph::configure([
   'driver' => 'PostgreSQL',
   'PostgreSQL' => [
+    'host' => '127.0.0.1',
     'database' => 'yourdatabase',
     'user' => 'youruser',
     'password' => 'yourpassword'
@@ -70,9 +81,9 @@ If you're using PostgreSQL, your PCRE RegExp queries (using the "match" criterio
 
 Now you can start writing the PHP file that will load Nymph.
 
-# Loading Nymph in PHP
+## Loading Nymph in PHP
 
-## Requirements
+### Requirements
 
 If you are using Composer, it will download all the necessary requirements, and you can use the `vendor/autoload.php` file it creates to include everything you need.
 
@@ -82,7 +93,7 @@ Nymph uses [RequirePHP](https://github.com/sciactive/requirephp) for service loc
 require 'requirephp/src/RequirePHP.php';
 ```
 
-## Loading the Nymph Object
+### Loading the Nymph Object
 
 Load your configuration file.
 
@@ -113,7 +124,7 @@ $newEntity->save();
 $entity = Nymph::getEntity(['class' => Employee], ['&', 'strict' => ['name', 'John Doe']]);
 ```
 
-## Setting Up a Nymph REST Endpoint
+### Setting Up a Nymph REST Endpoint
 
 Once you've loaded Nymph, you can set up a REST endpoint for the Nymph JavaScript object. You do this using the REST class. You can see an example of a Nymph REST endpoint in the [rest.php example file](https://github.com/sciactive/nymph-examples/blob/master/examples/rest.php).
 
@@ -121,18 +132,18 @@ Once you've loaded Nymph, you can set up a REST endpoint for the Nymph JavaScrip
 $NymphREST = new \Nymph\REST();
 
 if (in_array($_SERVER['REQUEST_METHOD'], ['PUT', 'DELETE'])) {
-	parse_str(file_get_contents("php://input"), $args);
-	$NymphREST->run($_SERVER['REQUEST_METHOD'], $args['action'], $args['data']);
+  parse_str(file_get_contents("php://input"), $args);
+  $NymphREST->run($_SERVER['REQUEST_METHOD'], $args['action'], $args['data']);
 } else {
-	$NymphREST->run($_SERVER['REQUEST_METHOD'], $_REQUEST['action'], $_REQUEST['data']);
+  $NymphREST->run($_SERVER['REQUEST_METHOD'], $_REQUEST['action'], $_REQUEST['data']);
 }
 ```
 
 Now you are ready to load Nymph in your JavaScript.
 
-# Loading Nymph in JavaScript
+## Loading Nymph in JavaScript
 
-## Requirements
+### Requirements
 
 Nymph requires JavaScript Promises. Promise objects may already be supported in your target browsers, but if they aren't, you can use the polyfill from promisejs.org to add support.
 
@@ -145,7 +156,7 @@ Nymph requires JavaScript Promises. Promise objects may already be supported in 
 </script>
 ```
 
-## Loading the Nymph Object
+### Loading the Nymph Object
 
 Your configuration can be assigned to a global variable named `NymphOptions` before Nymph is loaded, or provided to Nymph later with `init`.
 
@@ -178,16 +189,16 @@ PubSub.init(NymphOptions);
 Include the main Nymph JS file and the Entity JS file. You can also include the PubSub file to use PubSub features.
 
 ```html
-<script src="vendor/sciactive/nymph/lib/Nymph.js"></script>
-<script src="vendor/sciactive/nymph/lib/Entity.js"></script>
-<script src="vendor/sciactive/nymph/lib/PubSub.js"></script>
+<script src="node-modules/nymph-client/lib-umd/Nymph.js"></script>
+<script src="node-modules/nymph-client/lib-umd/Entity.js"></script>
+<script src="node-modules/nymph-client/lib-umd/PubSub.js"></script>
 ```
 
 And lastly, include all your custom classes. These correspond to the ones you included in PHP. Again, in this example, we'll include the ones from the code examples.
 
 ```html
-<script src="vendor/sciactive/nymph/examples/employee/Employee.js"></script>
-<script src="vendor/sciactive/nymph/examples/todo/Todo.js"></script>
+<script src="vendor/sciactive/nymph-examples/examples/employee/Employee.js"></script>
+<script src="vendor/sciactive/nymph-examples/examples/todo/Todo.js"></script>
 ```
 
 Now, you can begin using Nymph in JavaScript.
@@ -220,4 +231,4 @@ Nymph.getEntity({"class": Employee.class}, {"type": "&", "strict": ["name", "Joh
 
 **:grinning: Congratulations! You've set up Nymph in both PHP and JavaScript!**
 
-Now go build an amazing app! :punch: (Fist bump!)
+Now go build an amazing app!
