@@ -1,4 +1,4 @@
-# <img alt="logo" src="https://raw.githubusercontent.com/sciactive/2be-extras/master/logo/product-icon-40-bw.png" align="top" /> Nymph
+# Nymph
 
 Nymph is an open source object relational mapper for PHP and JavaScript. Nymph automatically creates tables the first time a new class is instantiated. Nymph entities are accessed just like any other object, in both PHP and JavaScript. There is a built in REST server, which makes building JavaScript applications with Nymph trivial. Nymph is derived from the ORM that powered the Pines framework, which has been rigorously tested in real world, high demand web applications.
 
