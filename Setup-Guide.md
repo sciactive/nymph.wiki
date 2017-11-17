@@ -43,39 +43,7 @@ By default, Nymph will use the MySQL driver. If you're using MySQL, you can edit
 ]);
 ```
 
-You can look in the `conf/defaults.php` file in the `nymph-server` repo to see the other configuration options. Editing them is easy, if you follow this translation guide:
-
-```php
-// A top level entry, like this:
-return (object) [
-  'cache' => [
-    'cname' => 'Cache Entities',
-    'description' => 'Cache recently retrieved entities to speed up database queries. Uses more memory.',
-    'value' => false,
-  ],
-];
-// Can be altered like this:
-\Nymph\Nymph::configure([
-  'cache' => true
-]);
-
-// A lower level entry, like this:
-return (object) [
-  'MySQL' => (object) [
-    'host' => [
-      'cname' => 'Host',
-      'description' => 'The host on which to connect to MySQL.',
-      'value' => 'localhost',
-    ],
-  ],
-];
-// Can be altered like this:
-\Nymph\Nymph::configure([
-  'MySQL' => [
-    'host' => 'yourmysqlhost.domain',
-  ]
-]);
-```
+You can look in the [`conf/defaults.php` file in the `nymph-server` repo](https://github.com/sciactive/nymph-server/blob/master/conf/defaults.php) to see the other configuration options.
 
 If you're using PostgreSQL, your PCRE RegExp queries (using the "match" criterion) will be greatly improved if you can install the [PL/Perl Procedural Language](http://www.postgresql.org/docs/9.1/static/plperl.html). If you can install it, you can turn the feature on, by setting the 'use_plperl' option to `true`.
 
@@ -85,13 +53,7 @@ Now you can start writing the PHP file that will load Nymph.
 
 ### Requirements
 
-If you are using Composer, it will download all the necessary requirements, and you can use the `vendor/autoload.php` file it creates to include everything you need.
-
-Nymph uses [RequirePHP](https://github.com/sciactive/requirephp) for service location. So if you're not using Composer, you must include the `RequirePHP.php` file.
-
-```php
-require 'requirephp/src/RequirePHP.php';
-```
+Composer will download all the necessary requirements, and you can use the `vendor/autoload.php` file it creates to include everything you need.
 
 ### Loading the Nymph Object
 
@@ -189,9 +151,9 @@ PubSub.init(NymphOptions);
 Include the main Nymph JS file and the Entity JS file. You can also include the PubSub file to use PubSub features.
 
 ```html
-<script src="node-modules/nymph-client/lib-umd/Nymph.js"></script>
-<script src="node-modules/nymph-client/lib-umd/Entity.js"></script>
-<script src="node-modules/nymph-client/lib-umd/PubSub.js"></script>
+<script src="node-modules/nymph-client/lib/Nymph.js"></script>
+<script src="node-modules/nymph-client/lib/Entity.js"></script>
+<script src="node-modules/nymph-client/lib/PubSub.js"></script>
 ```
 
 And lastly, include all your custom classes. These correspond to the ones you included in PHP. Again, in this example, we'll include the ones from the code examples.
