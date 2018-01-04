@@ -10,7 +10,9 @@ You can manually set up Nymph if you don't want to use the app template. You nee
 
 ### Database Setup
 
-Before you can set up Nymph, you must create a database for it. You can use either MySQL or PostgreSQL. Make sure that your database is accessible from the server which will be running Nymph. You don't need to create any tables in the database; Nymph will do that for you.
+If you're using SQLite3, you don't need to create anything. Nymph will create a SQLite3 database in whatever file you put in your config.
+
+If you're using MySQL or PostgreSQL, before you can set up Nymph, you must create a database for it. Make sure that your database is accessible from the server which will be running Nymph. You don't need to create any tables in the database; Nymph will do that for you.
 
 ### Configuration
 
@@ -39,6 +41,17 @@ By default, Nymph will use the MySQL driver. If you're using MySQL, you can edit
     'database' => 'yourdatabase',
     'user' => 'youruser',
     'password' => 'yourpassword'
+  ]
+]);
+```
+
+And for SQLite3:
+
+```php
+\Nymph\Nymph::configure([
+  'driver' => 'SQLite3',
+  'SQLite3' => [
+    'filename' => 'mydatabase.sqlite'
   ]
 ]);
 ```
