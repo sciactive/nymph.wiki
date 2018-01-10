@@ -16,7 +16,7 @@ The Nymph API documentation on this wiki is accessible through the [[API Docs In
 
 ## Full API Docs
 
-If you want to really dive deep into Nymph, you can also browse the [full API docs](http://nymph.io/api/server/), which lists every function available on every PHP class in Nymph.
+If you want to really dive deep into Nymph, you can also browse the [full API docs](http://nymph.io/api/server/latest/), which lists every function available on every PHP class in Nymph.
 
 ## Nymph Online
 
