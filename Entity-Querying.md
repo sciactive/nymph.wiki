@@ -61,22 +61,96 @@ The subsequent members of the array are either selector clauses or regular claus
 
 <div dir="rtl">Entity Selector Clauses</div>
 
-Name | Value | Condition | Example Selector | Matching Entity
----- | ----- | --------- | ---------------- | ---------------
-guid | A GUID. | True if the entity's GUID is equal. | ['&', 'guid' => 12] | $entity->guid = 12;
-tag | A tag. | True if the entity has the tag. | ['&', 'tag' => 'foobar'] | $entity->addTag('foobar');
-isset | A name. | True if the named variable exists and is not null. | ['&', 'isset' => 'foo'] | $entity->foo = 0;
-data | An array with a name, then value. | True if the named variable is defined and equal. | ['&', 'data' => ['foo', false]] | $entity->foo = 0;
-strict | An array with a name, then value. | True if the named variable is defined and identical. | ['&', 'strict' => ['foo', 0]] | $entity->foo = 0;
-array | An array with a name, then value. | True if the named variable is an array containing the value. Uses `inArray`. | ['&', 'array' => ['foo', 'bar']] | $entity->foo = ['bar', 'baz'];
-match | An array with a name, then regular expression. | True if the named variable matches. Uses `preg_match`. More powerful than "pmatch" but slower. Must be surrounded by "/" delimiters. | ['&', 'match' => ['foo', '/(ba(r\|z))+/']] | $entity->foo = 'foobarbaz';
-pmatch | An array with a name, then regular expression. | True if the named variable matches. Uses POSIX RegExp. Case sensitive. Faster than "match". Must *not* be surrounded by any delimiters. | ['&', 'pmatch' => ['foo', 'bar.*z']] | $entity->foo = 'foobarbaz';
-like | An array with a name, then pattern. | True if the named variable matches. Uses % for variable length wildcard and _ for single character wildcard. | ['&', 'like' => ['foo', 'f%bar_az']] | $entity->foo = 'foobarbaz';
-gt | An array with a name, then value. | True if the named variable is greater than the value. | ['&', 'gt' => ['foo', 5]] | $entity->foo = 6;
-gte | An array with a name, then value. | True if the named variable is greater than or equal to the value. | ['&', 'gte' => ['foo', 6]] | $entity->foo = 6;
-lt | An array with a name, then value. | True if the named variable is less than the value. | ['&', 'lt' => ['foo', 7]] | $entity->foo = 6;
-lte | An array with a name, then value. | True if the named variable is less than or equal to the value. | ['&', 'lte' => ['foo', 6]] | $entity->foo = 6;
-ref | An array with a name, then either an entity, or a GUID. | True if the named variable is the entity or an array containing the entity. | ['&', 'ref' => ['foo', 12]] | $entity->foo = Entity::factory(12);
+<dl>
+  <dt><var>guid</var><sub style="font-weight: 100;"> - A GUID.</sub></dt>
+  <dd>
+    True if the entity's GUID is equal.<br />
+    <em>Selector:</em> <samp>['&', 'guid' => 12]</samp><br />
+    <em>Works on:</em> <samp>$entity->guid = 12;</samp>
+  </dd>
+  <dt><var>tag</var><sub style="font-weight: 100;"> - A tag.</sub></dt>
+  <dd>
+    True if the entity has the tag.<br />
+    <em>Selector:</em> <samp>['&', 'tag' => 'foobar']</samp><br />
+    <em>Works on:</em> <samp>$entity->addTag('foobar');</samp>
+  </dd>
+  <dt><var>isset</var><sub style="font-weight: 100;"> - A name.</sub></dt>
+  <dd>
+    True if the named variable exists and is not null.<br />
+    <em>Selector:</em> <samp>['&', 'isset' => 'foo']</samp><br />
+    <em>Works on:</em> <samp>$entity->foo = 0;</samp>
+  </dd>
+  <dt><var>equal</var><sub style="font-weight: 100;"> - An array with a name, then value.</sub></dt>
+  <dd>
+    True if the named variable is defined and equal.<br />
+    <em>Selector:</em> <samp>['&', 'data' => ['foo', false]]</samp><br />
+    <em>Works on:</em> <samp>$entity->foo = 0;</samp>
+  </dd>
+  <dt><var>data</var> (deprecated)<sub style="font-weight: 100;"> - An alias for equal.</sub></dt>
+  <dd>
+    This has been replaced with "equal".
+  </dd>
+  <dt><var>strict</var><sub style="font-weight: 100;"> - An array with a name, then value.</sub></dt>
+  <dd>
+    True if the named variable is defined and identical.<br />
+    <em>Selector:</em> <samp>['&', 'strict' => ['foo', 0]]</samp><br />
+    <em>Works on:</em> <samp>$entity->foo = 0;</samp>
+  </dd>
+  <dt><var>array</var><sub style="font-weight: 100;"> - An array with a name, then value.</sub></dt>
+  <dd>
+    True if the named variable is an array containing the value. Uses `inArray`.<br />
+    <em>Selector:</em> <samp>['&', 'array' => ['foo', 'bar']]</samp><br />
+    <em>Works on:</em> <samp>$entity->foo = ['bar', 'baz'];</samp>
+  </dd>
+  <dt><var>match</var><sub style="font-weight: 100;"> - An array with a name, then regular expression.</sub></dt>
+  <dd>
+    True if the named variable matches. Uses `preg_match`. More powerful than "pmatch" but slower. Must be surrounded by "/" delimiters.<br />
+    <em>Selector:</em> <samp>['&', 'match' => ['foo', '/(ba(r\|z))+/']]</samp><br />
+    <em>Works on:</em> <samp>$entity->foo = 'foobarbaz';</samp>
+  </dd>
+  <dt><var>pmatch</var><sub style="font-weight: 100;"> - An array with a name, then regular expression.</sub></dt>
+  <dd>
+    True if the named variable matches. Uses POSIX RegExp. Case sensitive. Faster than "match". Must *not* be surrounded by any delimiters.<br />
+    <em>Selector:</em> <samp>['&', 'pmatch' => ['foo', 'bar.*z']]</samp><br />
+    <em>Works on:</em> <samp>$entity->foo = 'foobarbaz';</samp>
+  </dd>
+  <dt><var>like</var><sub style="font-weight: 100;"> - An array with a name, then pattern.</sub></dt>
+  <dd>
+    True if the named variable matches. Uses % for variable length wildcard and _ for single character wildcard.<br />
+    <em>Selector:</em> <samp>['&', 'like' => ['foo', 'f%bar_az']]</samp><br />
+    <em>Works on:</em> <samp>$entity->foo = 'foobarbaz';</samp>
+  </dd>
+  <dt><var>gt</var><sub style="font-weight: 100;"> - An array with a name, then value.</sub></dt>
+  <dd>
+    True if the named variable is greater than the value.<br />
+    <em>Selector:</em> <samp>['&', 'gt' => ['foo', 5]]</samp><br />
+    <em>Works on:</em> <samp>$entity->foo = 6;</samp>
+  </dd>
+  <dt><var>gte</var><sub style="font-weight: 100;"> - An array with a name, then value.</sub></dt>
+  <dd>
+    True if the named variable is greater than or equal to the value.<br />
+    <em>Selector:</em> <samp>['&', 'gte' => ['foo', 6]]</samp><br />
+    <em>Works on:</em> <samp>$entity->foo = 6;</samp>
+  </dd>
+  <dt><var>lt</var><sub style="font-weight: 100;"> - An array with a name, then value.</sub></dt>
+  <dd>
+    True if the named variable is less than the value.<br />
+    <em>Selector:</em> <samp>['&', 'lt' => ['foo', 7]]</samp><br />
+    <em>Works on:</em> <samp>$entity->foo = 6;</samp>
+  </dd>
+  <dt><var>lte</var><sub style="font-weight: 100;"> - An array with a name, then value.</sub></dt>
+  <dd>
+    True if the named variable is less than or equal to the value.<br />
+    <em>Selector:</em> <samp>['&', 'lte' => ['foo', 6]]</samp><br />
+    <em>Works on:</em> <samp>$entity->foo = 6;</samp>
+  </dd>
+  <dt><var>ref</var><sub style="font-weight: 100;"> - An array with a name, then either an entity, or a GUID.</sub></dt>
+  <dd>
+    True if the named variable is the entity or an array containing the entity.<br />
+    <em>Selector:</em> <samp>['&', 'ref' => ['foo', 12]]</samp><br />
+    <em>Works on:</em> <samp>$entity->foo = Entity::factory(12);</samp>
+  </dd>
+</dl>
 
 Any clause that accepts an array of name and value can also accept a third element. If value is null and the third element is a string, the third element will be used with PHP's strtotime function to set value to a relative timestamp. For example, the following selector will look for all entities that were created in the last day:
 
