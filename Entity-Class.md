@@ -33,9 +33,9 @@ $entity->foo->bar = 'Old value.';
 $entity->foo->save();
 $entity->save();
 
-$entity = \Nymph\Nymph::getEntity(['class' => MyEntityClass], ['&', 'guid' => $entity->guid]);
+$entity = \Nymph\Nymph::getEntity(['class' => 'MyEntityClass'], ['&', 'guid' => $entity->guid]);
 
-$instOfFoo = \Nymph\Nymph::getEntity(['class' => MyEntityClass], ['&', 'guid' => $entity->foo->guid]);
+$instOfFoo = \Nymph\Nymph::getEntity(['class' => 'MyEntityClass'], ['&', 'guid' => $entity->foo->guid]);
 $instOfFoo->bar = 'New value.';
 $instOfFoo->save();
 
@@ -45,13 +45,22 @@ echo $entity->foo->bar; // Outputs 'New value.'
 ```
 
 ```js
-// Let's just pretend the entity and foo have both been saved.
-alert(entity.get('foo').get('bar')); // Outputs 'Old value.'
-entity.refresh().then(entity => {
-  entity.data.foo.ready(foo => {
-    alert(entity.get('foo').get('bar')); // Outputs 'New value.'
-  });
-});
+let entity = new MyEntityClass();
+entity.set('foo', new MyEntityClass());
+entity.get('foo').set('bar', 'Old value.');
+await entity.get('foo').save();
+await entity.save();
+
+entity = await Nymph.getEntity({'class': MyEntityClass.class}, {'type': '&', 'guid': entity.guid});
+
+let instOfFoo = await Nymph.getEntity({'class' => MyEntityClass.class}, {'type': '&', 'guid': entity.get('foo').guid});
+instOfFoo.set('bar', 'New value.');
+await instOfFoo.save();
+
+console.log(entity.get('foo').get('bar')); // Outputs 'Old value.'
+await entity.refresh();
+await entity.get('foo').ready();
+console.log(entity.get('foo').get('bar')); // Outputs 'New value.'
 ```
 
 Much like clearing the entity cache, you may need to refresh the entity's own data in PHP. Use the `refresh` method for this.
@@ -63,7 +72,7 @@ $entity = MyEntityClass::factory();
 $entity->foo = 'Old value.';
 $entity->save();
 
-$instOfEnt = \Nymph\Nymph::getEntity(['class' => MyEntityClass], ['&', 'guid' => $entity->guid]);
+$instOfEnt = \Nymph\Nymph::getEntity(['class' => 'MyEntityClass'], ['&', 'guid' => $entity->guid]);
 $instOfEnt->foo = 'New value.';
 $instOfEnt->save();
 
@@ -96,18 +105,18 @@ $entity->delete();
 var entity = new MyEntityClass();
 
 // Save the entity.
-entity.save().then(function(entity){});
+entity.save().then(entity => {});
 // or
-Nymph.saveEntity(entity).then(function(entity){});
+Nymph.saveEntity(entity).then(entity => {});
 // or
-Nymph.saveEntities(arrayOfEntities).then(function(entities){});
+Nymph.saveEntities(arrayOfEntities).then(entities => {});
 
 // Delete the entity.
-entity.delete().then(function(){}, function(){alert('uh oh')});
+entity.delete().then(() => {}, () => alert('uh oh'));
 // or
-Nymph.deleteEntity(entity).then(function(){}, function(){alert('uh oh')});
+Nymph.deleteEntity(entity).then(() => {}, () => alert('uh oh'));
 // or
-Nymph.deleteEntities(arrayOfEntities).then(function(){}, function(){alert('uh oh')});
+Nymph.deleteEntities(arrayOfEntities).then(() => {}, () => alert('uh oh'));
 ```
 
 Several methods are provided by entities to find and compare them with other data. Entities cannot simply be checked using the == operator. It will almost always fail because of things like entity caching and sleeping references. Instead, you can use the following entity methods.
@@ -131,19 +140,17 @@ $entity = MyEntityClass::factory(35); // Assuming this entity exists.
 $entity2 = MyEntityClass::factory(35);
 $entity->is($entity2); // True
 
-$array = ['foo' => null, 'bar' => $entity];
-echo $entity->arraySearch($array); // Outputs 'bar'
+$array = [null, $entity];
+echo $entity->arraySearch($array); // Outputs '1'
 ```
 
 ```js
-let entity = new MyEntityClass(35); // Assuming this entity exists.
-let entity2 = new MyEntityClass(35);
-Promise.all([entity.readyPromise, entity2.readyPromise]).then(() => {
-  entity.is(entity2); // True
+let entity = await new MyEntityClass(35).readyPromise; // Assuming this entity exists.
+let entity2 = await new MyEntityClass(35).readyPromise;
+entity.is(entity2); // True
 
-  var arr = [null, entity];
-  alert(entity.arraySearch(arr)); // Outputs '1'
-});
+const arr = [null, entity];
+console.log(entity.arraySearch(arr)); // Outputs '1'
 ```
 
 Nymph provides three methods to sort entities. Each one uses a different method of sorting.
@@ -174,25 +181,25 @@ $reverse = false;
 ```
 
 ```js
-Nymph.getEntities(
+let cats = await Nymph.getEntities(
   {'class': FoobarCategory.class},
   {'type': '&',
     'tag': ['foobar', 'category']
   }
-).then(cats => {
-  const caseSensitive = false;
-  const reverse = false;
+);
 
-  // Sort categories hierarchically by their name.
-  Nymph.hsort(cats, 'name', 'parent', caseSensitive, reverse);
-  // Sort categories by their parent's name.
-  Nymph.psort(cats, 'name', 'parent', caseSensitive, reverse);
-  // Sort categories by their name.
-  Nymph.sort(cats, 'name', caseSensitive, reverse);
-});
+const caseSensitive = false;
+const reverse = false;
+
+// Sort categories hierarchically by their name.
+Nymph.hsort(cats, 'name', 'parent', caseSensitive, reverse);
+// Sort categories by their parent's name.
+Nymph.psort(cats, 'name', 'parent', caseSensitive, reverse);
+// Sort categories by their name.
+Nymph.sort(cats, 'name', caseSensitive, reverse);
 ```
 
-Client side Nymph entities can use the `serverCall` JavaScript method to call methods on a server side representation of the entity. This allows you to use a method that isn't yet, or won't be, implemented on the client side. `serverCall` expects three parameters: method, params, dontUpdateAfterCall. "method" is the name of the method to call on the server side object. "params" is an array of the parameters to pass to the method. In ES5, you can use the `arguments` object for this, and it will be converted to a real array. "dontUpdateAfterCall", if set to true, will cause the method to not update the entity with the returned server side representation.
+Client side Nymph entities can use the `serverCall` JavaScript method to call methods on a server side instance of the entity. This allows you to use a method that isn't yet, or won't be, implemented on the client side. `serverCall` expects three parameters: method, params, dontUpdateAfterCall. "method" is the name of the method to call on the server side object. "params" is an array of the parameters to pass to the method. In ES5, you can use the `arguments` object for this, and it will be converted to a real array. "dontUpdateAfterCall", if set to true, will cause the method to not update the entity with the returned server side representation.
 
 Normally, when you use this method, just before the promise is fulfilled, the entity's data will be replaced with that of the entity on the server side after the method was run. This will cause any awoken entities in the data of your entity to be replaced with sleeping entities, so you will have to run `readyAll` again. If you know that the server side method will not change any of the data on the entity, you can set "dontUpdateAfterCall" to true.
 
@@ -204,10 +211,11 @@ In order to be called from the client side, the method must be listed in the `cl
 
 ```js
 todo.serverCall('archive', []).then(success => {
-  if (!success)
+  if (!success) {
     alert("Couldn't archive "+todo.get('name'));
+  }
 }, errObj => {
-  alert("Error: "+errObj.textStatus+"\nCouldn't archive "+todo.get('name'));
+  alert('Error: '+errObj.textStatus+"\nCouldn't archive "+todo.get('name'));
 });
 
 // You can also create a shortcut function to do the same thing in your class prototype.
@@ -216,8 +224,8 @@ class Todo extends Entity {
 
   // ...
 
-  static archiveAllDone(olderThanDay, ...args) {
-    return Todo.serverCallStatic('archiveAllDone', [olderThanDay, ...args]);
+  static archiveAllDone(onlyOlderThanDay, ...args) {
+    return Todo.serverCallStatic('archiveAllDone', [onlyOlderThanDay, ...args]);
   }
 
   archive(...args) {
@@ -225,6 +233,7 @@ class Todo extends Entity {
   }
 }
 
+// You'd use them like this.
 Todo.archiveAllDone(true).then(/* ... */);
 
 let todo = new Todo();
