@@ -7,18 +7,17 @@ When you make an entity query, to subscribe to that query, call `subscribe` on t
 <div dir="rtl">Subscribing to a Query</div>
 
 ```js
-$scope.smiths = [];
-Nymph.getEntities({"class": User.class}, {"type": '&', "like": ['name', '% Smith']}).subscribe(smiths => {
-  // This function will be called once initially, then every time the
-  // query returns a different result.
+let smiths = [];
+Nymph.getEntities({'class': User.class}, {'type': '&', 'like': ['name', '% Smith']}).subscribe(update => {
+  // This function will be called once initially with an array of
+  // entities, then again every time there's a change with an
+  // update object.
   // The updateArray function will add any newly matching entities,
   // update any existing entities that have changed, and remove any
   // entities that no longer match (including deleted entities).
-  Nymph.updateArray($scope.smiths, smiths);
-  // This is needed in Angular 1.
-  $scope.$apply();
+  PubSub.updateArray(smiths, update)
 }, errObj => {
-  alert("Error: "+errObj.textStatus);
+  alert('Error: '+errObj.textStatus);
 });
 ```
 
@@ -27,15 +26,14 @@ You can also receive a count of how many subscribers there are to that query.
 <div dir="rtl">Getting Subscriber Count</div>
 
 ```js
-$scope.smiths = [];
-Nymph.getEntities({"class": User.class}, {"type": '&', "like": ['name', '% Smith']}).subscribe(smiths => {
-    Nymph.updateArray($scope.smiths, smiths);
-    $scope.$apply();
+let smiths = [];
+Nymph.getEntities({'class': User.class}, {'type': '&', 'like': ['name', '% Smith']}).subscribe(update => {
+    PubSub.updateArray(smiths, update);
 }, errObj => {
-    alert("Error: "+errObj.textStatus);
+    alert('Error: '+errObj.textStatus);
 }, count => {
     // This function will be called each time the count of subscribers to this query changes.
-    alert("There are now "+count+" users watching the Smiths.");
+    console.log(`There are now ${count} users watching the Smiths.`);
 });
 ```
 
@@ -44,13 +42,12 @@ To unsubscribe from the query, use the `unsubscribe` method on the subscription 
 <div dir="rtl">Unsubscribing From a Query</div>
 
 ```js
-$scope.smiths = [];
-let subscription = Nymph.getEntities({"class": User.class}, {"type": '&', "like": ['name', '% Smith']}).subscribe(smiths => {
-    Nymph.updateArray($scope.smiths, smiths);
-    $scope.$apply();
+let smiths = [];
+let subscription = Nymph.getEntities({'class': User.class}, {'type': '&', 'like': ['name', '% Smith']}).subscribe(update => {
+    PubSub.updateArray(smiths, update);
 });
 
-$scope.unsubscribe = () => {
+let unsubscribe = () => {
     subscription.unsubscribe();
 };
 ```
@@ -61,8 +58,8 @@ You can subscribe to changes to an entity with the `subscribe` method on the Ent
 
 ```js
 let subscription = smithEntity.subscribe(() => {
-    if (!smithEntity.guid) {
-        if (confirm("Someone deleted Mr. Smith! Do you want to restore him?")) {
+    if (smithEntity.guid == null) {
+        if (confirm('Someone deleted Mr. Smith! Do you want to restore him?')) {
             smithEntity.save();
         }
     } else {
@@ -70,14 +67,14 @@ let subscription = smithEntity.subscribe(() => {
     }
     $scope.$apply();
 }, errObj => {
-    alert("Error: "+errObj.textStatus);
+    alert('Error: '+errObj.textStatus);
 }, count => {
-    alert("There are now "+count+" users watching Mr. Smith.");
+    console.log(`There are now ${count} users watching Mr. Smith.`);
 });
 
-$scope.unsubscribe = () => {
+let unsubscribe = () => {
     subscription.unsubscribe();
 };
 ```
 
-> :warning: Warning: Subscriptions are powerful, but can also lead to race conditions. If two clients save the same entity at the same time, whichever client's request goes through second will overwrite the changes of the first.
+> :warning: Warning: Subscriptions can lead to resource leaks if abused. Be very careful to unsubscribe to every query you are no longer watching. (Don't worry if the user closes the connection, say, by closing the tab. The server will clean up terminated connections.)
