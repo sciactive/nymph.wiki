@@ -1,6 +1,6 @@
 # Nymph
 
-Nymph is an open source object relational mapper for PHP and JavaScript. Nymph automatically creates tables the first time a new class is instantiated. Nymph entities are accessed just like any other object, in both PHP and JavaScript. There is a built in REST server, which makes building JavaScript applications with Nymph trivial. Nymph is derived from the ORM that powered the Pines framework, which has been rigorously tested in real world, high demand web applications.
+Nymph is an ORM for JavaScript and PHP. Nymph data objects, called entities, are accessed just like plain objects, in both PHP and JavaScript. Nymph includes a REST server and a Publish/Subscribe server. Nymph is the ORM that powered the Pines Framework, which, for years, ran a high demand ecommerce website and Point of Sale system.
 
 ## Setting up a Nymph Application
 
@@ -16,7 +16,7 @@ The Nymph API documentation on this wiki is accessible through the [[API Docs In
 
 ## Full API Docs
 
-If you want to really dive deep into Nymph, you can also browse the [full API docs](http://nymph.io/api/server/latest/), which lists every function available on every PHP class in Nymph.
+If you want to really dive deep into Nymph, you can also browse the [full API docs](http://nymph.io/api/server/latest/), which covers every class in the Nymph server.
 
 ## Nymph Online
 
