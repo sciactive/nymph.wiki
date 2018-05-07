@@ -65,7 +65,6 @@ let subscription = smithEntity.subscribe(() => {
     } else {
         alert("Mr. Smith's entity has changed!");
     }
-    $scope.$apply();
 }, errObj => {
     alert('Error: '+errObj.textStatus);
 }, count => {
