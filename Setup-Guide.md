@@ -1,18 +1,18 @@
-# App Template Setup (The easy way)
+# App Template Setup
 
 You can use the app template to set up Nymph and Nymph PubSub for you. All you need to install is Docker.
 
 [Nymph App Template](https://github.com/hperrin/nymph-template)
 
-# Manual Setup (The hard way)
+# Manual Setup
 
-You can manually set up Nymph if you don't want to use the app template. You need to install MySQL/PostgreSQL, PHP, an HTTP server (eg. Apache or nginx), Composer, and Node.js.
+You can manually set up Nymph if you don't want to use the app template. You need to install a DB (MySQL/PostgreSQL/SQLite3), an HTTP server (eg. Apache or nginx), PHP, Composer, and NPM.
 
 ### Database Setup
 
 If you're using SQLite3, you don't need to create anything. Nymph will create a SQLite3 database in whatever file you put in your config.
 
-If you're using MySQL or PostgreSQL, before you can set up Nymph, you must create a database for it. Make sure that your database is accessible from the server which will be running Nymph. You don't need to create any tables in the database; Nymph will do that for you.
+If you're using MySQL or PostgreSQL, before you can set up Nymph, you must create a database for it. Make sure that your database is accessible from the hosts that will run Nymph. You don't need to create any tables in the database; Nymph will do that for you.
 
 ### Configuration
 
@@ -23,7 +23,8 @@ Create a new `config.php` file and put something like this in it:
 
 \Nymph\Nymph::configure([
   'MySQL' => [
-    'host' => '127.0.0.1',
+    'host' => 'mysqlhost.yourdomain.com',
+    'post' => 3306,
     'database' => 'yourdatabase',
     'user' => 'youruser',
     'password' => 'yourpassword'
@@ -31,13 +32,14 @@ Create a new `config.php` file and put something like this in it:
 ]);
 ```
 
-By default, Nymph will use the MySQL driver. If you're using MySQL, you can edit the values already there. If you're using PostgreSQL instead, you must use the following lines:
+By default, Nymph will use the MySQL driver. If you're using PostgreSQL instead, you must set driver to 'PostgreSQL':
 
 ```php
 \Nymph\Nymph::configure([
   'driver' => 'PostgreSQL',
   'PostgreSQL' => [
-    'host' => '127.0.0.1',
+    'host' => 'pgsqlhost.yourdomain.com',
+    'port' => 5432,
     'database' => 'yourdatabase',
     'user' => 'youruser',
     'password' => 'yourpassword'
@@ -51,14 +53,14 @@ And for SQLite3:
 \Nymph\Nymph::configure([
   'driver' => 'SQLite3',
   'SQLite3' => [
-    'filename' => 'mydatabase.sqlite'
+    'filename' => '/path/to/mydatabase.sqlite'
   ]
 ]);
 ```
 
 You can look in the [`conf/defaults.php` file in the `nymph-server` repo](https://github.com/sciactive/nymph-server/blob/master/conf/defaults.php) to see the other configuration options.
 
-If you're using PostgreSQL, your PCRE RegExp queries (using the "match" criterion) will be greatly improved if you can install the [PL/Perl Procedural Language](http://www.postgresql.org/docs/9.1/static/plperl.html). If you can install it, you can turn the feature on, by setting the 'use_plperl' option to `true`.
+If you're using PostgreSQL, your PCRE queries (the "match" clause) will be greatly improved if you can install the [PL/Perl Procedural Language](http://www.postgresql.org/docs/9.1/static/plperl.html). If you can install it, you can turn the feature on, by setting the 'use_plperl' option to `true`.
 
 Now you can start writing the PHP file that will load Nymph.
 
@@ -101,7 +103,7 @@ $entity = Nymph::getEntity(['class' => Employee], ['&', 'strict' => ['name', 'Jo
 
 ### Setting Up a Nymph REST Endpoint
 
-Once you've loaded Nymph, you can set up a REST endpoint for the Nymph JavaScript object. You do this using the REST class. You can see an example of a Nymph REST endpoint in the [rest.php example file](https://github.com/sciactive/nymph-examples/blob/master/examples/rest.php).
+Once you've loaded Nymph, you can set up a REST endpoint for the Nymph Client. You do this using the REST class. You can see an example of a Nymph REST endpoint in the [rest.php example file](https://github.com/sciactive/nymph-examples/blob/master/examples/rest.php).
 
 ```php
 $NymphREST = new \Nymph\REST();
@@ -120,16 +122,7 @@ Now you are ready to load Nymph in your JavaScript.
 
 ### Requirements
 
-Nymph requires JavaScript Promises. Promise objects may already be supported in your target browsers, but if they aren't, you can use the polyfill from promisejs.org to add support.
-
-```html
-<script type="text/javascript">
-  (function(){
-    var s = document.createElement("script"); s.setAttribute("src", "https://www.promisejs.org/polyfills/promise-5.0.0.min.js");
-    (typeof Promise !== "undefined" && typeof Promise.all === "function") || document.getElementsByTagName('head')[0].appendChild(s);
-  })();
-</script>
-```
+Nymph requires Promises. Promises may already be supported in your target browsers, but if they aren't, you can use a polyfill.
 
 ### Loading the Nymph Object
 
@@ -140,7 +133,7 @@ Your configuration can be assigned to a global variable named `NymphOptions` bef
   // Providing your options as a global.
   NymphOptions = {
     restURL: 'path/to/your/rest/endpoint',
-    pubsubURL: 'ws://yourwebsockethost.domain:8080',
+    pubsubURL: 'wss://websockethost.yourdomain.com',
     rateLimit: 100
   };
 </script>
@@ -148,12 +141,11 @@ Your configuration can be assigned to a global variable named `NymphOptions` bef
 
 ```js
 // Providing your options directly to Nymph.
-import Nymph from "Nymph";
-import PubSub from "NymphPubSub";
+import {Nymph, PubSub} from 'nymph-client';
 
 let NymphOptions = {
   restURL: 'path/to/your/rest/endpoint',
-  pubsubURL: 'ws://yourwebsockethost.domain:8080',
+  pubsubURL: 'wss://websockethost.yourdomain.com',
   rateLimit: 100
 };
 
@@ -161,17 +153,14 @@ Nymph.init(NymphOptions);
 PubSub.init(NymphOptions);
 ```
 
-Include the main Nymph JS file and the Entity JS file. You can also include the PubSub file to use PubSub features.
+If you're not using a bundler, include the client files.
 
 ```html
 <script src="node-modules/nymph-client/lib/Nymph.js"></script>
 <script src="node-modules/nymph-client/lib/Entity.js"></script>
 <script src="node-modules/nymph-client/lib/PubSub.js"></script>
-```
-
-And lastly, include all your custom classes. These correspond to the ones you included in PHP. Again, in this example, we'll include the ones from the code examples.
-
-```html
+<script src="node-modules/nymph-client/lib/NymphClient.js"></script>
+<!-- And include all your custom classes. Again, we'll include the ones from the examples repo here. -->
 <script src="vendor/sciactive/nymph-examples/examples/employee/Employee.js"></script>
 <script src="vendor/sciactive/nymph-examples/examples/todo/Todo.js"></script>
 ```
@@ -179,31 +168,31 @@ And lastly, include all your custom classes. These correspond to the ones you in
 Now, you can begin using Nymph in JavaScript.
 
 ```js
-import Nymph from "Nymph";
-import Employee from "Employee";
+import {Nymph} from 'nymph-client';
+import Employee from 'Employee';
 
 // Create an entity.
 let entity = new Employee();
 entity.set({
-  "name": "John Doe",
-  "title": "Senior Person",
-  "salary": 5000000,
-  "start_date": (new Date().getTime()) / 1000
+  'name': 'John Doe',
+  'title': 'Senior Person',
+  'salary': 5000000,
+  'start_date': (new Date().getTime()) / 1000
 });
-entity.save().then(john => {
-  alert("Yay, it worked. Here's John: \n"+JSON.stringify(john));
+entity.save().then(() => {
+  alert("Yay, it worked. Here's John: \n"+JSON.stringify(entity));
 }, errObj => {
   alert("Uh oh, it didn't work. Here's the error: \n"+errObj.textStatus);
 });
 
 // Retrieve an entity.
-Nymph.getEntity({"class": Employee.class}, {"type": "&", "strict": ["name", "John Doe"]}).then(entity => {
+Nymph.getEntity({'class': Employee.class}, {'type': '&', 'strict': ['name', 'John Doe']}).then(entity => {
   alert("Here's an employee: \n"+JSON.stringify(entity));
 }, errObj => {
   alert("Uh oh, it didn't work. Here's the error: \n"+errObj.textStatus);
 });
 ```
 
-**:grinning: Congratulations! You've set up Nymph in both PHP and JavaScript!**
+**:grinning: Congratulations! You've set up a Nymph server and client!**
 
 Now go build an amazing app!
