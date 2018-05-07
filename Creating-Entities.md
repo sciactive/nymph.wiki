@@ -33,7 +33,10 @@ Much like entries in many blogging systems, entities can be organized using tags
 $blogPost->addTag('super-post');
 $blogPost->save();
 
-$superPosts = Nymph::getEntities(['class' => 'BlogPost'], ['&', 'tag' => 'super-post']);
+$superPosts = Nymph::getEntities(
+    ['class' => 'BlogPost'],
+    ['&', 'tag' => 'super-post']
+);
 
 $blogPost->inArray($superPosts); // true
 ```
@@ -42,7 +45,10 @@ $blogPost->inArray($superPosts); // true
 blogPost.addTag('super-post');
 await blogPost.save();
 
-let superPosts = await Nymph.getEntities({'class': BlogPost.class}, {'type': '&', 'tag': 'super-post'});
+let superPosts = await Nymph.getEntities(
+    {'class': BlogPost.class},
+    {'type': '&', 'tag': 'super-post'}
+);
 
 blogPost.inArray(superPosts); // true
 ```
