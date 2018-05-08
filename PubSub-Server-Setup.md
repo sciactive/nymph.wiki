@@ -1,10 +1,10 @@
-# App Template Setup (The easy way)
+# App Template Setup
 
 You can use the app template to set up Nymph and Nymph PubSub for you. All you need to install is Docker.
 
 [Nymph App Template](https://github.com/hperrin/nymph-template)
 
-# Manual Setup (The hard way)
+# Manual Setup
 
 You can manually set up Nymph PubSub if you don't want to use the app template. Once you've followed the instructions for setting up a Nymph server, you're ready to set up a PubSub server.
 
