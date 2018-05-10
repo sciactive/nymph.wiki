@@ -1,4 +1,4 @@
-To create an entity, you can call the `factory` static method of an entity's class (in PHP). The benefit of using the factory method is that it can return an object wrapped in another object, allowing method hooking with [HookPHP](http://hookphp.org/) on entities. To check that an entity hasn't been saved yet, check that the GUID has not been set.
+To create an entity, you can call the `factory` static method of an entity's class (in PHP), or use the new keyword (in JS and PHP). The benefit of using the factory method is that it can return an object wrapped in another object, allowing method hooking with [HookPHP](http://hookphp.org/) on entities. To check that an entity hasn't been saved yet, check that the GUID has not been set.
 
 <div dir="rtl">Creating an Entity</div>
 
