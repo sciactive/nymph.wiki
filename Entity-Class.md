@@ -1,4 +1,4 @@
-As mentioned before, entities are organized using tags. To add, remove, and check tags, the methods `addTag`, `removeTag`, and `hasTag` are used, respectively. Each takes any number of tags or an array of tags as arguments.
+Entities can be organized using tags. To add, remove, and check tags, the methods `addTag`, `removeTag`, and `hasTag` are used, respectively. Each takes any number of tags or an array of tags as arguments.
 
 <div dir="rtl">Manipulating Entity Tags</div>
 
@@ -81,7 +81,7 @@ $entity->refresh();
 echo $entity->foo; // Outputs 'New value.'
 ```
 
-As you've already seen in the examples, to save an entity, use the `save` method. Likewise, to delete the entity, use the `delete` method. You can also call the `saveEntity`, `deleteEntity`, and `deleteEntityById` methods of Nymph. The `Entity` class uses these methods.
+To save an entity, use the `save` method. Likewise, to delete the entity, use the `delete` method. You can also call the `saveEntity`, `deleteEntity`, and `deleteEntityById` methods of Nymph. The `Entity` class uses these methods.
 
 <div dir="rtl">Different Ways of Saving and Deleting Entities</div>
 
@@ -98,7 +98,7 @@ $entity->delete();
 // or
 \Nymph\Nymph::deleteEntity($entity);
 // or
-\Nymph\Nymph::deleteEntityById($entity->guid, MyEntityClass::ETYPE);
+\Nymph\Nymph::deleteEntityById($entity->guid, 'MyEntityClass');
 ```
 
 ```js
@@ -107,27 +107,27 @@ var entity = new MyEntityClass();
 // Save the entity.
 entity.save().then(entity => {});
 // or
-Nymph.saveEntity(entity).then(entity => {});
+await Nymph.saveEntity(entity);
 // or
-Nymph.saveEntities(arrayOfEntities).then(entities => {});
+await Nymph.saveEntities(arrayOfEntities);
 
 // Delete the entity.
-entity.delete().then(() => {}, () => alert('uh oh'));
+await entity.delete();
 // or
-Nymph.deleteEntity(entity).then(() => {}, () => alert('uh oh'));
+await Nymph.deleteEntity(entity);
 // or
-Nymph.deleteEntities(arrayOfEntities).then(() => {}, () => alert('uh oh'));
+await Nymph.deleteEntities(arrayOfEntities);
 ```
 
-Several methods are provided by entities to find and compare them with other data. Entities cannot simply be checked using the == operator. It will almost always fail because of things like entity caching and sleeping references. Instead, you can use the following entity methods.
+Entities can't simply be checked using the == operator. It will almost always fail because of things like serialized data and sleeping references. Instead, you can use the following entity methods.
 
-- `is` - Perform a less strict comparison of two entities. To return true, the entity and the object passed must meet the following criteria.
+- `is` - Perform a less strict comparison of two entities. To return true, the entities must meet the following criteria.
   - They must be entities.
-  - They must have equal GUIDs. (Or both can have no GUID.)
+  - They must have equal GUIDs, or both can have no GUID.
   - If they have no GUIDs, their data must be equal.
-- `equals` - Perform a more strict comparison of two entities. To return true, the entity and the object passed must meet the following criteria.
+- `equals` - Perform a more strict comparison of two entities. To return true, the entities must meet the following criteria.
   - They must be entities.
-  - They must have equal GUIDs. (Or both can have no GUID.)
+  - They must have equal GUIDs, or both can have no GUID.
   - They must be instances of the same class.
   - Their data must be equal.
 - `inArray` - Check whether the entity is in an array. Takes two arguments, the array and a boolean `$strict`. If `$strict` is false, the function uses `is` to compare, and if it's true, the function uses `equals`.
@@ -153,7 +153,7 @@ const arr = [null, entity];
 console.log(entity.arraySearch(arr)); // Outputs '1'
 ```
 
-Nymph provides three methods to sort entities. Each one uses a different method of sorting.
+There are three methods to sort entities.
 
 - `hsort` - Sort an array of entities hierarchically by a specified property's value.
 - `psort` - Sort an array of entities by parent and a specified property's value. If they have the same parent, their own value is used.
@@ -162,12 +162,7 @@ Nymph provides three methods to sort entities. Each one uses a different method 
 <div dir="rtl">Sorting Entities</div>
 
 ```php
-$cats = \Nymph\Nymph::getEntities(
-    ['class' => FoobarCategory],
-    ['&',
-      'tag' => ['foobar', 'category']
-    ]
-  );
+$cats = \Nymph\Nymph::getEntities(['class' => FoobarCategory]);
 
 $caseSensitive = false;
 $reverse = false;
@@ -181,12 +176,7 @@ $reverse = false;
 ```
 
 ```js
-let cats = await Nymph.getEntities(
-  {'class': FoobarCategory.class},
-  {'type': '&',
-    'tag': ['foobar', 'category']
-  }
-);
+let cats = await Nymph.getEntities({'class': FoobarCategory.class});
 
 const caseSensitive = false;
 const reverse = false;
@@ -210,13 +200,14 @@ In order to be called from the client side, the method must be listed in the `cl
 <div dir="rtl">Server Side Methods</div>
 
 ```js
-todo.serverCall('archive', []).then(success => {
+try {
+  const success = await todo.serverCall('archive', []);
   if (!success) {
     alert("Couldn't archive "+todo.get('name'));
   }
-}, errObj => {
+} catch (errObj) {
   alert('Error: '+errObj.textStatus+"\nCouldn't archive "+todo.get('name'));
-});
+}
 
 // You can also create a shortcut function to do the same thing in your class prototype.
 // You can see this actually done in the class definition in examples/todo/Todo.src.js
@@ -234,8 +225,8 @@ class Todo extends Entity {
 }
 
 // You'd use them like this.
-Todo.archiveAllDone(true).then(/* ... */);
+const success = await Todo.archiveAllDone(true);
 
 let todo = new Todo();
-todo.archive().then(/* ... */);
+const success = await todo.archive();
 ```
