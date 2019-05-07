@@ -92,7 +92,7 @@ isset($entity->foo->guid); // False
 echo $entity->foo->bar; // Outputs nothing.
 ```
 
-> :warning: Caution: Since the referenced entity's class name is stored in the reference on the parent entity and used to retrieve the referenced entity using the same class, if you change the class name in an update, you need to reassign the referenced entity and save the parent.
+> :warning: Caution: Since the referenced entity's class name is stored in the reference on the parent entity, if you change the class name in an update, you need to reassign all referenced entities of that class and resave.
 
 When an entity is loaded, it does not request its referenced entities from Nymph. Instead, an object is loaded as a "sleeping reference", which just means it hasn't been loaded from the DB yet. The first time the property is accessed (in PHP), the object is "awoken", and its data is retrieved from the DB. It's then stored in a cache on the parent entity, so if it is altered from a different object, then accessed again through the property, the changes will not be there. Therefore, you should take great care when accessing entities from multiple references. If a referenced entity might have changed later in the code execution (after some other processing occurs), it's recommended to call `clearCache` in PHP or `refresh` in JavaScript.
 
