@@ -37,6 +37,7 @@ reverse | bool | false | If true, entities will be retrieved from newest to olde
 sort | string | 'cdate' | How to sort the entities. Accepts 'guid', 'cdate', and 'mdate'.
 return | string | 'entity' | What to return. 'entity' or 'guid'.
 source | string | null | Will be 'client' if the query came from a REST call, 'pubsub' from the PubSub server.
+skip_cache | bool | null | If true, Nymph will skip the cache and retrieve the entity from the DB.
 skip_ac | bool | null | If true, Tilmeld will not filter returned entities according to access controls. (If Tilmeld is installed.) (This is Always set to false by the REST endpoint.)
 
 A plugin or Nymph driver is free to add extra options, but you should consider prepending its name to the name of the option. For example, if your plugin, EntityVersions, wants to add the option "date", it should use "EntityVersions_date".
