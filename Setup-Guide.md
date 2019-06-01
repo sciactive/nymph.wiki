@@ -108,7 +108,7 @@ Once you've loaded Nymph, you can set up a REST endpoint for the Nymph Client. Y
 ```php
 $NymphREST = new \Nymph\REST();
 
-if (in_array($_SERVER['REQUEST_METHOD'], ['PUT', 'DELETE'])) {
+if (in_array($_SERVER['REQUEST_METHOD'], ['PUT', 'PATCH', 'DELETE'])) {
   parse_str(file_get_contents("php://input"), $args);
   $NymphREST->run($_SERVER['REQUEST_METHOD'], $args['action'], $args['data']);
 } else {
