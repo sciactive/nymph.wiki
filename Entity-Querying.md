@@ -175,17 +175,18 @@ In PHP, your query will just return entities. In the JavaScript client, your que
 <div dir="rtl">Handling a Query</div>
 
 ```js
-Nymph.getEntities(/* entity query here */).then(entities => {
-    // You now have successfully retrieved some entities.
-    console.log(entities);
-}, errObj => {
+try {
+  const entities = await Nymph.getEntities(/* entity query here */);
+  // You now have successfully retrieved some entities.
+  console.log(entities);
+} catch (errObj) {
     // An error occurred, so you've been passed an errObj. It contains some useful info:
     console.log(errObj.status); // The HTTP status code of the response.
     console.log(errObj.textStatus); // The status text of the response.
     console.log(errObj.exception); // The exception class, if any.
     console.log(errObj.code); // The exception code, if any.
     console.log(errObj.message); // The exception message, if any.
-});
+}
 ```
 
 ## Querying Examples
@@ -195,145 +196,167 @@ So putting it all together, you can specify any of the options, and any number o
 <div dir="rtl">Getting Entities by Querying, in JavaScript</div>
 
 ```js
-import {Nymph} from 'nymph-client';
+import { Nymph } from 'nymph-client';
 let entity, entities;
 
 // Get the first FoobarBaz entity.
-entity = await Nymph.getEntity({'class': FoobarBaz.class});
+entity = await Nymph.getEntity({ class: FoobarBaz.class });
 
 // Get the latest FoobarBaz entity.
-entity = await Nymph.getEntity({'class': FoobarBaz.class, 'reverse': true});
+entity = await Nymph.getEntity({ class: FoobarBaz.class, reverse: true });
 
 // Get all baz tagged entities, using the FoobarBaz class.
 entities = await Nymph.getEntities(
-    {'class': FoobarBaz.class},
-    {'type': '&',
-      'tag': 'baz'
-    }
-  );
+  {
+    class: FoobarBaz.class,
+  },
+  {
+    type: '&',
+    tag: 'baz',
+  }
+);
 // or
 entities = await Nymph.getEntities(
-    {'class': FoobarBaz.class},
-    ['&',
-      {'tag': 'baz'}
-    ]
-  );
+  {
+    class: FoobarBaz.class,
+  },
+  ['&', { tag: 'baz' }]
+);
 
 // Get the five last created bar and baz tagged entities.
 entities = await Nymph.getEntities(
-    {'class': FoobarBaz.class, 'reverse': true, 'limit': 5},
-    {'type': '&',
-      'tag': ['bar', 'baz']
-    }
-  );
+  {
+    class: FoobarBaz.class,
+    reverse: true,
+    limit: 5,
+  },
+  {
+    type: '&',
+    tag: ['bar', 'baz'],
+  }
+);
 
 // Get the five last modified bar and baz tagged entities.
 entities = await Nymph.getEntities(
-    {'class': FoobarBaz.class, 'reverse': true, 'limit': 5, 'sort': 'mdate'},
-    {'type': '&',
-      'tag': ['bar', 'baz']
-    }
-  );
+  {
+    class: FoobarBaz.class,
+    reverse: true,
+    limit: 5,
+    sort: 'mdate',
+  },
+  {
+    type: '&',
+    tag: ['bar', 'baz'],
+  }
+);
 
 // Get baz tagged entities with names.
 entities = await Nymph.getEntities(
-    {'class': FoobarBaz.class},
-    {'type': '&',
-      'tag': 'baz',
-      'isset': 'name'
-    }
-  );
+  {
+    class: FoobarBaz.class,
+  },
+  {
+    type: '&',
+    tag: 'baz',
+    isset: 'name',
+  }
+);
 
 // Get baz tagged entities without names.
 entities = await Nymph.getEntities(
-    {'class': FoobarBaz.class},
-    {'type': '&',
-      'tag': 'baz',
-      '!isset': 'name'
-    }
-  );
+  {
+    class: FoobarBaz.class,
+  },
+  {
+    type: '&',
+    tag: 'baz',
+    '!isset': 'name',
+  }
+);
 
 // Get baz tagged entities without names or bar tagged entities with names.
 entities = await Nymph.getEntities(
-    {'class': FoobarBaz.class},
-    {'type': '|',
-      '1': {'type': '&',
-        'tag': 'baz',
-        '!isset': 'name'
-      },
-      '2': {'type': '&',
-        'tag': 'bar',
-        'isset': 'name'
-      }
-    }
-  );
+  {
+    class: FoobarBaz.class,
+  },
+  {
+    type: '|',
+    '1': {
+      type: '&',
+      tag: 'baz',
+      '!isset': 'name',
+    },
+    '2': {
+      type: '&',
+      tag: 'bar',
+      isset: 'name',
+    },
+  }
+);
 // or
 entities = await Nymph.getEntities(
-    {'class': FoobarBaz.class},
-    ['|',
-      ['&',
-        {'tag': 'baz',
-        '!isset': 'name'}
-      ],
-      ['&',
-        {'tag': 'bar',
-        'isset': 'name'}
-      ]
-    ]
-  );
+  {
+    class: FoobarBaz.class,
+  },
+  [
+    '|',
+    ['&', { tag: 'baz' }, { '!isset': 'name' }],
+    ['&', { tag: 'bar' }, { isset: 'name' }],
+  ]
+);
 
 // Get baz tagged entities with either first names or last names.
 entities = await Nymph.getEntities(
-    {'class': FoobarBaz.class},
-    {'type': '&',
-      'tag': 'baz'
-    },
-    {'type': '|',
-      'isset': ['first_name', 'last_name']
-    }
-  );
+  {
+    class: FoobarBaz.class,
+  },
+  {
+    type: '&',
+    tag: 'baz',
+  },
+  {
+    type: '|',
+    isset: ['first_name', 'last_name'],
+  }
+);
 
 // Get baz tagged entities created since yesterday.
 entities = await Nymph.getEntities(
-    {'class': FoobarBaz.class},
-    {'type': '&',
-      'tag': 'baz',
-      'gt': ['cdate', null, '-1 day']
-    }
-  );
+  {
+    class: FoobarBaz.class,
+  },
+  {
+    type: '&',
+    tag: 'baz',
+    gt: ['cdate', null, '-1 day'],
+  }
+);
 
 // Get baz tagged entities with names, who either make not greater than
 // 8 dollars pay or are under 22.
 entities = await Nymph.getEntities(
-    {'class': FoobarBaz.class},
-    {'type': '&',
-      'tag': 'baz',
-      'isset': 'name'
-    },
-    {'type': '!|', // at least one must be false
-      'gte': ['age', 22],
-      'gt': ['pay', 8]
-    }
-  );
+  {
+    class: FoobarBaz.class,
+  },
+  { type: '&', tag: 'baz', isset: 'name' },
+  {
+    type: '!|', // at least one must be false
+    gte: ['age', 22],
+    gt: ['pay', 8],
+  }
+);
 
 // Get baz tagged entities named Clark, James, Chris, Christopher,
 // Jake, or Jacob.
 entities = await Nymph.getEntities(
-    {'class': FoobarBaz.class},
-    {'type': '&',
-      'tag': 'baz'
-    },
-    {'type': '|',
-      'strict': [
-        ['name', 'Clark'],
-        ['name', 'James']
-      ],
-      'pmatch': [
-        ['name', 'Chris(topher)?'],
-        ['name', 'Ja(ke|cob)']
-      ]
-    }
-  );
+  { class: FoobarBaz.class },
+  { type: '&', tag: 'baz' },
+  {
+    type: '|',
+    strict: [['name', 'Clark'], ['name', 'James']],
+    pmatch: [['name', 'Chris(topher)?'], ['name', 'Ja(ke|cob)']],
+  }
+);
 ```
 
 <div dir="rtl">Getting Entities by Querying, in PHP</div>
@@ -349,111 +372,111 @@ $entity = Nymph::getEntity(['class' => 'FoobarBaz', 'reverse' => true]);
 
 // Get all baz tagged entities, using the FoobarBaz class.
 $entities = Nymph::getEntities(
-    ['class' => 'FoobarBaz'],
-    ['&',
-      'tag' => 'baz'
-    ]
-  );
+  ['class' => 'FoobarBaz'],
+  ['&',
+    'tag' => 'baz'
+  ]
+);
 
 // Get the five last created bar and baz tagged entities.
 $entities = Nymph::getEntities(
-    ['class' => 'FoobarBaz', 'reverse' => true, 'limit' => 5],
-    ['&',
-      'tag' => ['bar', 'baz']
-    ]
-  );
+  ['class' => 'FoobarBaz', 'reverse' => true, 'limit' => 5],
+  ['&',
+    'tag' => ['bar', 'baz']
+  ]
+);
 
 // Get the five last modified bar and baz tagged entities.
 $entities = Nymph::getEntities(
-    ['class' => 'FoobarBaz', 'reverse' => true, 'limit' => 5, 'sort' => 'mdate'],
-    ['&',
-      'tag' => ['bar', 'baz']
-    ]
-  );
+  ['class' => 'FoobarBaz', 'reverse' => true, 'limit' => 5, 'sort' => 'mdate'],
+  ['&',
+    'tag' => ['bar', 'baz']
+  ]
+);
 
 // Get baz tagged entities with names.
 $entities = Nymph::getEntities(
-    ['class' => 'FoobarBaz'],
-    ['&',
-      'tag' => 'baz',
-      'isset' => 'name'
-    ]
-  );
+  ['class' => 'FoobarBaz'],
+  ['&',
+    'tag' => 'baz',
+    'isset' => 'name'
+  ]
+);
 
 // Get baz tagged entities without names.
 $entities = Nymph::getEntities(
-    ['class' => 'FoobarBaz'],
-    ['&',
-      'tag' => 'baz',
-      '!isset' => 'name'
-    ]
-  );
+  ['class' => 'FoobarBaz'],
+  ['&',
+    'tag' => 'baz',
+    '!isset' => 'name'
+  ]
+);
 
 // Get baz tagged entities without names or bar tagged entities with names.
 $entities = Nymph::getEntities(
-    ['class' => 'FoobarBaz'],
-    ['|',
-      ['&',
-        'tag' => 'baz',
-        '!isset' => 'name'
-      ],
-      ['&',
-        'tag' => 'bar',
-        'isset' => 'name'
-      ]
+  ['class' => 'FoobarBaz'],
+  ['|',
+    ['&',
+      'tag' => 'baz',
+      '!isset' => 'name'
+    ],
+    ['&',
+      'tag' => 'bar',
+      'isset' => 'name'
     ]
-  );
+  ]
+);
 
 // Get baz tagged entities with either first names or last names.
 $entities = Nymph::getEntities(
-    ['class' => 'FoobarBaz'],
-    ['&',
-      'tag' => 'baz'
-    ],
-    ['|',
-      'isset' => ['first_name', 'last_name']
-    ]
-  );
+  ['class' => 'FoobarBaz'],
+  ['&',
+    'tag' => 'baz'
+  ],
+  ['|',
+    'isset' => ['first_name', 'last_name']
+  ]
+);
 
 // Get baz tagged entities created since yesterday.
 $entities = Nymph::getEntities(
-    ['class' => 'FoobarBaz'],
-    ['&',
-      'tag' => 'baz',
-      'gt' => ['cdate', null, '-1 day']
-    ]
-  );
+  ['class' => 'FoobarBaz'],
+  ['&',
+    'tag' => 'baz',
+    'gt' => ['cdate', null, '-1 day']
+  ]
+);
 
 // Get baz tagged entities with names, who either make not greater
 // than 8 dollars pay or are under 22.
 $entities = Nymph::getEntities(
-    ['class' => 'FoobarBaz'],
-    ['&',
-      'tag' => 'baz',
-      'isset' => 'name'
-    ],
-    ['!|', // at least one must be false
-      'gte' => ['age', 22],
-      'gt' => ['pay', 8]
-    ]
-  );
+  ['class' => 'FoobarBaz'],
+  ['&',
+    'tag' => 'baz',
+    'isset' => 'name'
+  ],
+  ['!|', // at least one must be false
+    'gte' => ['age', 22],
+    'gt' => ['pay', 8]
+  ]
+);
 
 // Get baz tagged entities named Clark, James, Chris, Christopher,
 // Jake, or Jacob.
 $entities = Nymph::getEntities(
-    ['class' => 'FoobarBaz'],
-    ['&',
-      'tag' => 'baz'
+  ['class' => 'FoobarBaz'],
+  ['&',
+    'tag' => 'baz'
+  ],
+  ['|',
+    'strict' => [
+      ['name', 'Clark'],
+      ['name', 'James']
     ],
-    ['|',
-      'strict' => [
-        ['name', 'Clark'],
-        ['name', 'James']
-      ],
-      'pmatch' => [
-        ['name', 'Chris(topher)?'],
-        ['name', 'Ja(ke|cob)']
-      ]
+    'pmatch' => [
+      ['name', 'Chris(topher)?'],
+      ['name', 'Ja(ke|cob)']
     ]
-  );
+  ]
+);
 ```
