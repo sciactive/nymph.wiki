@@ -8,7 +8,15 @@ When you make an entity query, to subscribe to that query, call `subscribe` on t
 
 ```js
 let smiths = [];
-Nymph.getEntities({'class': User.class}, {'type': '&', 'like': ['name', '% Smith']}).subscribe(update => {
+Nymph.getEntities(
+  {
+    class: User.class
+  },
+  {
+    type: '&',
+    like: ['name', '% Smith']
+  }
+).subscribe(update => {
   // This function will be called once initially with an array of
   // entities, then again every time there's a change with an
   // update object.
@@ -17,7 +25,7 @@ Nymph.getEntities({'class': User.class}, {'type': '&', 'like': ['name', '% Smith
   // entities that no longer match (including deleted entities).
   PubSub.updateArray(smiths, update)
 }, errObj => {
-  alert('Error: '+errObj.textStatus);
+  alert('Error: ' + errObj.textStatus);
 });
 ```
 
@@ -27,7 +35,15 @@ You can also receive a count of how many subscribers there are to that query.
 
 ```js
 let smiths = [];
-Nymph.getEntities({'class': User.class}, {'type': '&', 'like': ['name', '% Smith']}).subscribe(update => {
+Nymph.getEntities(
+  {
+    class: User.class
+  },
+  {
+    type: '&',
+    like: ['name', '% Smith']
+  }
+).subscribe(update => {
     PubSub.updateArray(smiths, update);
 }, errObj => {
     alert('Error: '+errObj.textStatus);
@@ -43,7 +59,15 @@ To unsubscribe from the query, use the `unsubscribe` method on the subscription 
 
 ```js
 let smiths = [];
-let subscription = Nymph.getEntities({'class': User.class}, {'type': '&', 'like': ['name', '% Smith']}).subscribe(update => {
+let subscription = Nymph.getEntities(
+  {
+    class: User.class
+  },
+  {
+    type: '&',
+    like: ['name', '% Smith']
+  }
+).subscribe(update => {
     PubSub.updateArray(smiths, update);
 });
 
@@ -52,21 +76,21 @@ let unsubscribe = () => {
 };
 ```
 
-You can subscribe to changes to an entity with the `subscribe` method on the Entity object.
+You can subscribe to changes to an entity with the `$subscribe` method on the Entity object.
 
 <div dir="rtl">Subscribing to an Entity</div>
 
 ```js
-let subscription = smithEntity.subscribe(() => {
+let subscription = smithEntity.$subscribe(() => {
     if (smithEntity.guid == null) {
         if (confirm('Someone deleted Mr. Smith! Do you want to restore him?')) {
-            smithEntity.save();
+            smithEntity.$save();
         }
     } else {
         alert("Mr. Smith's entity has changed!");
     }
 }, errObj => {
-    alert('Error: '+errObj.textStatus);
+    alert('Error: ' + errObj.textStatus);
 }, count => {
     console.log(`There are now ${count} users watching Mr. Smith.`);
 });
@@ -76,4 +100,4 @@ let unsubscribe = () => {
 };
 ```
 
-> :warning: Warning: Subscriptions can lead to resource leaks if abused. Be very careful to unsubscribe to every query you are no longer watching. (Don't worry if the user closes the connection, say, by closing the tab. The server will clean up terminated connections.)
+> :warning: Warning: Subscriptions can lead to resource leaks if left open. Be very careful to unsubscribe to every query you are no longer watching. (Don't worry if the user closes the connection, say, by closing the tab. The server will clean up terminated connections.)
