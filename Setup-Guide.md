@@ -82,7 +82,8 @@ When using Nymph, you will surely be writing your own classes to extend `Entity`
 
 ```php
 use Nymph\Nymph as Nymph;
-require 'nymph/examples/employee/Employee.php';
+require 'nymph/examples/test/Employee.php';
+require 'nymph/examples/sudoku/Game.php';
 require 'nymph/examples/todo/Todo.php';
 ```
 
@@ -133,20 +134,18 @@ Your configuration can be assigned to a global variable named `NymphOptions` bef
   // Providing your options as a global.
   NymphOptions = {
     restURL: 'path/to/your/rest/endpoint',
-    pubsubURL: 'wss://websockethost.yourdomain.com',
-    rateLimit: 100
+    pubsubURL: 'wss://websockethost.yourdomain.com'
   };
 </script>
 ```
 
 ```js
 // Providing your options directly to Nymph.
-import {Nymph, PubSub} from 'nymph-client';
+import { Nymph, PubSub } from 'nymph-client';
 
 let NymphOptions = {
-  restURL: 'path/to/your/rest/endpoint',
-  pubsubURL: 'wss://websockethost.yourdomain.com',
-  rateLimit: 100
+  restURL: 'path/to/your/rest.php',
+  pubsubURL: 'wss://websockethost.yourdomain.com'
 };
 
 Nymph.init(NymphOptions);
@@ -156,41 +155,47 @@ PubSub.init(NymphOptions);
 If you're not using a bundler, include the client files.
 
 ```html
-<script src="node-modules/nymph-client/lib/Nymph.js"></script>
-<script src="node-modules/nymph-client/lib/Entity.js"></script>
-<script src="node-modules/nymph-client/lib/PubSub.js"></script>
-<script src="node-modules/nymph-client/lib/NymphClient.js"></script>
+<script src="node-modules/nymph-client/dist/NymphClient.js"></script>
 <!-- And include all your custom classes. Again, we'll include the ones from the examples repo here. -->
-<script src="vendor/sciactive/nymph-examples/examples/employee/Employee.js"></script>
+<script src="vendor/sciactive/nymph-examples/examples/test/Employee.js"></script>
+<script src="vendor/sciactive/nymph-examples/examples/sudoku/Game.js"></script>
 <script src="vendor/sciactive/nymph-examples/examples/todo/Todo.js"></script>
 ```
 
 Now, you can begin using Nymph in JavaScript.
 
 ```js
-import {Nymph} from 'nymph-client';
+import { Nymph } from 'nymph-client';
 import Employee from 'Employee';
 
 // Create an entity.
 let entity = new Employee();
-entity.set({
-  'name': 'John Doe',
-  'title': 'Senior Person',
-  'salary': 5000000,
-  'start_date': (new Date().getTime()) / 1000
-});
-entity.save().then(() => {
-  alert("Yay, it worked. Here's John: \n"+JSON.stringify(entity));
-}, errObj => {
-  alert("Uh oh, it didn't work. Here's the error: \n"+errObj.textStatus);
-});
+entity.name = 'John Doe';
+entity.title = 'Senior Person';
+entity.salary = 5000000;
+entity.start_date = (new Date().getTime()) / 1000;
+try {
+  await entity.$save();
+  alert("Yay, it worked. Here's John: \n" + JSON.stringify(entity));
+} catch (errObj) {
+  alert("Uh oh, it didn't work. Here's the error: \n" + errObj.textStatus);
+}
 
 // Retrieve an entity.
-Nymph.getEntity({'class': Employee.class}, {'type': '&', 'strict': ['name', 'John Doe']}).then(entity => {
-  alert("Here's an employee: \n"+JSON.stringify(entity));
-}, errObj => {
-  alert("Uh oh, it didn't work. Here's the error: \n"+errObj.textStatus);
-});
+try {
+  const entity = await Nymph.getEntity(
+    {
+      class: Employee.class
+    },
+    {
+      type: '&',
+      strict: ['name', 'John Doe']
+    }
+  );
+  alert("Here's an employee: \n" + JSON.stringify(entity));
+} catch (errObj) {
+  alert("Uh oh, it didn't work. Here's the error: \n" + errObj.textStatus);
+}
 ```
 
 **:grinning: Congratulations! You've set up a Nymph server and client!**
