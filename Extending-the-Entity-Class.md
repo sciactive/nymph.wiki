@@ -6,6 +6,7 @@ To create a new type of data object in Nymph, you extend the `Entity` class. Thi
 namespace MyApp;
 
 use Respect\Validation\Validator as v;
+use Respect\Validation\Exceptions\NestedValidationException;
 
 /**
  * @property string $name The todo's text.
@@ -42,7 +43,7 @@ class Todo extends \Nymph\Entity {
         ->attribute('done', v::boolType())
         ->setName('todo')
         ->assert($this->getValidatable());
-    } catch (\Respect\Validation\Exceptions\NestedValidationException $exception) {
+    } catch (NestedValidationException $exception) {
       throw new \Exception($exception->getFullMessage());
     }
     return parent::save();
@@ -53,16 +54,16 @@ class Todo extends \Nymph\Entity {
 <div dir="rtl">Extending Entity in JavaScript</div>
 
 ```js
-import {Nymph, Entity} from 'nymph-client';
+import { Nymph, Entity } from 'nymph-client';
 
 export class Todo extends Entity {
   constructor(id) {
     super(id);
-    this.data.done = false;
+    this.done = false;
   }
 
-  archive(...args) {
-    return this.serverCall('archive', args);
+  $archive(...args) {
+    return this.$serverCall('archive', args);
   }
 }
 
@@ -80,7 +81,7 @@ The first difference between the two versions to take note is the order of the s
 
 In PHP, the etype is set to "todo". The etype of an entity determines which table the entity will be placed in. When you search for an entity, you give Nymph a class name. Nymph will use that class's etype to determine where to search for entities. If you don't provide a class name, the `Entity` class and the "entity" etype will be used.
 
-The `$clientEnabledMethods` property and the `$clientEnabledStaticMethods` static property in PHP determine which methods and static methods can be called from the client using `serverCall` and  `serverCallStatic`. In the JavaScript class, the `return this.serverCall('archive', args);` statement takes advantage of this feature.
+The `$clientEnabledMethods` property and the `$clientEnabledStaticMethods` static property in PHP determine which methods and static methods can be called from the client using `$serverCall` and  `serverCallStatic`. In the JavaScript class, the `return this.$serverCall('archive', args);` statement takes advantage of this feature.
 
 In JavaScript, the server class that corresponds to a client class is set in the `class` static property.
 
