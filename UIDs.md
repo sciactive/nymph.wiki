@@ -22,14 +22,12 @@ $entity->save();
 ```
 
 ```js
-import {Nymph} from 'nymph-client';
+import { Nymph } from 'nymph-client';
 
 let entity = new Post();
 
-Nymph.newUID('Blog/Post').then(uidValue => {
-  entity.set('id', uidValue);
-  entity.save();
-});
+entity.id = await Nymph.newUID('Blog/Post');
+await entity.$save();
 
 // You probably don't want to allow UIDs from the client
 // though. Then a malicious user can reset the UID. Instead,
