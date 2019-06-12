@@ -34,23 +34,23 @@ $blogPost->addTag('super-post');
 $blogPost->save();
 
 $superPosts = Nymph::getEntities(
-    ['class' => 'BlogPost'],
-    ['&', 'tag' => 'super-post']
+  ['class' => 'BlogPost'],
+  ['&', 'tag' => 'super-post']
 );
 
 $blogPost->inArray($superPosts); // true
 ```
 
 ```js
-blogPost.addTag('super-post');
-await blogPost.save();
+blogPost.$addTag('super-post');
+await blogPost.$save();
 
 let superPosts = await Nymph.getEntities(
-    {'class': BlogPost.class},
-    {'type': '&', 'tag': 'super-post'}
+  {'class': BlogPost.class},
+  {'type': '&', 'tag': 'super-post'}
 );
 
-blogPost.inArray(superPosts); // true
+blogPost.$inArray(superPosts); // true
 ```
 
 Be cautious when saving an entity in another entity's property. If the referenced entity is newly created and does not have a GUID, Nymph will not be able to retrieve it later. Always save the referenced entity first.
@@ -94,6 +94,6 @@ echo $entity->foo->bar; // Outputs nothing.
 
 > :warning: Caution: Since the referenced entity's class name is stored in the reference on the parent entity, if you change the class name in an update, you need to reassign all referenced entities of that class and resave.
 
-When an entity is loaded, it does not request its referenced entities from Nymph. Instead, it creates instances without data called sleeping references. When you first access an entity's data (in PHP), if it is a sleeping reference, it will fill its data from the DB. You can call `clearCache` in PHP or `refresh` in JavaScript to turn all the entities back into sleeping references.
+When an entity is loaded, it does not request its referenced entities from Nymph. Instead, it creates instances without data called sleeping references. When you first access an entity's data (in PHP), if it is a sleeping reference, it will fill its data from the DB. You can call `clearCache` in PHP or `$refresh` in JavaScript to turn all the entities back into sleeping references.
 
-In JavaScript, the `readyAll` method can be used to awaken all sleeping references in the entity's data. This is the most convenient way to do this, since, unlike in PHP, the sleeping reference can't just be loaded when it is first accessed.
+In JavaScript, the `$readyAll` method can be used to awaken all sleeping references in the entity's data. This is the most convenient way to do this, since, unlike in PHP, the sleeping reference can't just be loaded when it is first accessed.
