@@ -1,3 +1,7 @@
+Entity classes in PHP work just like PHP objects. In JavaScript, the same is mostly true, but instance methods begin with a `$` character, since JavaScript method names can collide with property names.
+
+In JavaScript, assigning a property internally marks that property as "dirty", and calling `$patch` will push just the changed properties up to the server, whereas `$save` would push all properties.
+
 Entities can be organized using tags. To add, remove, and check tags, the methods `addTag`, `removeTag`, and `hasTag` are used, respectively. Each takes any number of tags or an array of tags as arguments.
 
 <div dir="rtl">Manipulating Entity Tags</div>
@@ -15,14 +19,14 @@ $entity->hasTag('foo'); // False
 ```js
 let entity = new MyEntityClass();
 
-entity.addTag('foo', 'bar');
-entity.hasTag('foo'); // True
+entity.$addTag('foo', 'bar');
+entity.$hasTag('foo'); // True
 
-entity.removeTag('foo', 'bar');
-entity.hasTag('foo'); // False
+entity.$removeTag('foo', 'bar');
+entity.$hasTag('foo'); // False
 ```
 
-To clear the cache of referenced entities, so that the next time one is accessed it will be pulled from the database, use the `clearCache` method in PHP and the `refresh` method in JavaScript.
+To clear the cache of referenced entities, so that the next time one is accessed it will be pulled from the database, use the `clearCache` method in PHP and the `$refresh` method in JavaScript.
 
 <div dir="rtl">Clearing the Reference Entity Cache</div>
 
@@ -46,24 +50,24 @@ echo $entity->foo->bar; // Outputs 'New value.'
 
 ```js
 let entity = new MyEntityClass();
-entity.set('foo', new MyEntityClass());
-entity.get('foo').set('bar', 'Old value.');
-await entity.get('foo').save();
-await entity.save();
+entity.foo = new MyEntityClass();
+entity.foo.bar = 'Old value.';
+await entity.foo.$save();
+await entity.$save();
 
 entity = await Nymph.getEntity({'class': MyEntityClass.class}, {'type': '&', 'guid': entity.guid});
 
-let instOfFoo = await Nymph.getEntity({'class' => MyEntityClass.class}, {'type': '&', 'guid': entity.get('foo').guid});
-instOfFoo.set('bar', 'New value.');
-await instOfFoo.save();
+let instOfFoo = await Nymph.getEntity({'class' => MyEntityClass.class}, {'type': '&', 'guid': entity.foo.guid});
+instOfFoo.bar = 'New value.';
+await instOfFoo.$save();
 
-console.log(entity.get('foo').get('bar')); // Outputs 'Old value.'
-await entity.refresh();
-await entity.get('foo').ready();
-console.log(entity.get('foo').get('bar')); // Outputs 'New value.'
+console.log(entity.foo.bar); // Outputs 'Old value.'
+await entity.$refresh();
+await entity.foo.$ready();
+console.log(entity.foo.bar); // Outputs 'New value.'
 ```
 
-Much like clearing the entity cache, you may need to refresh the entity's own data in PHP. Use the `refresh` method for this.
+Much like clearing the entity cache, you may need to refresh the entity's own data in PHP. Use the `refresh` method, just like in JS, for this.
 
 <div dir="rtl">Refreshing an Entity's Data</div>
 
@@ -105,14 +109,14 @@ $entity->delete();
 var entity = new MyEntityClass();
 
 // Save the entity.
-entity.save().then(entity => {});
+entity.$save().then(entity => console.log(entity));
 // or
 await Nymph.saveEntity(entity);
 // or
 await Nymph.saveEntities(arrayOfEntities);
 
 // Delete the entity.
-await entity.delete();
+await entity.$delete();
 // or
 await Nymph.deleteEntity(entity);
 // or
@@ -140,17 +144,19 @@ $entity = MyEntityClass::factory(35); // Assuming this entity exists.
 $entity2 = MyEntityClass::factory(35);
 $entity->is($entity2); // True
 
-$array = [null, $entity];
-echo $entity->arraySearch($array); // Outputs '1'
+$arr = [null, null, $entity];
+$entity->arraySearch($arr); // 2
+$entity->inArray($arr); // True
 ```
 
 ```js
-let entity = await new MyEntityClass(35).readyPromise; // Assuming this entity exists.
-let entity2 = await new MyEntityClass(35).readyPromise;
-entity.is(entity2); // True
+let entity = await new MyEntityClass(35).$readyPromise; // Assuming the entity with GUID 35 exists.
+let entity2 = await new MyEntityClass(35).$readyPromise;
+entity.$is(entity2); // True
 
-const arr = [null, entity];
-console.log(entity.arraySearch(arr)); // Outputs '1'
+const arr = [null, null, entity];
+entity.$arraySearch(arr); // 2
+entity.$inArray(arr); // True
 ```
 
 There are three methods to sort entities.
@@ -189,9 +195,13 @@ Nymph.psort(cats, 'name', 'parent', caseSensitive, reverse);
 Nymph.sort(cats, 'name', caseSensitive, reverse);
 ```
 
-Client side Nymph entities can use the `serverCall` JavaScript method to call methods on a server side instance of the entity. This allows you to use a method that isn't yet, or won't be, implemented on the client side. `serverCall` expects three parameters: method, params, dontUpdateAfterCall. "method" is the name of the method to call on the server side object. "params" is an array of the parameters to pass to the method. In ES5, you can use the `arguments` object for this, and it will be converted to a real array. "dontUpdateAfterCall", if set to true, will cause the method to not update the entity with the returned server side representation.
+Client side Nymph entities can use the `$serverCall` JavaScript method to call methods on a server side instance of the entity. This allows you to use a method that isn't yet, or won't be, implemented on the client side. `$serverCall` expects three parameters: `method, params, stateless`.
 
-Normally, when you use this method, just before the promise is fulfilled, the entity's data will be replaced with that of the entity on the server side after the method was run. This will cause any awoken entities in the data of your entity to be replaced with sleeping entities, so you will have to run `readyAll` again. If you know that the server side method will not change any of the data on the entity, you can set "dontUpdateAfterCall" to true.
+* `method` - the name of the method to call on the server side object.
+* `params` - an array of the parameters to pass to the method. In ES5, you can use the `arguments` object for this, and it will be converted to a real array.
+* `stateless` - if set to true, will cause the method to not update the entity with the returned server side representation.
+
+Normally, when you use this method, just before the promise is fulfilled, the entity's data will be replaced with that of the entity on the server side after the method was run. This will cause any awoken entities in the data of your entity to be replaced with sleeping entities, so you will have to run `$readyAll` again. If you know that the server side method will not change any of the data on the entity, you can set `stateless` to true.
 
 You can also call static methods on the server with `serverCallStatic`.
 
@@ -201,12 +211,12 @@ In order to be called from the client side, the method must be listed in the `cl
 
 ```js
 try {
-  const success = await todo.serverCall('archive', []);
+  const success = await todo.$serverCall('archive', []);
   if (!success) {
-    alert("Couldn't archive "+todo.get('name'));
+    alert("Couldn't archive " + todo.name);
   }
 } catch (errObj) {
-  alert('Error: '+errObj.textStatus+"\nCouldn't archive "+todo.get('name'));
+  alert('Error: ' + errObj.textStatus + "\nCouldn't archive " + todo.name);
 }
 
 // You can also create a shortcut function to do the same thing in your class prototype.
@@ -219,8 +229,8 @@ class Todo extends Entity {
     return Todo.serverCallStatic('archiveAllDone', [onlyOlderThanDay, ...args]);
   }
 
-  archive(...args) {
-    return this.serverCall('archive', args);
+  $archive(...args) {
+    return this.$serverCall('archive', args);
   }
 }
 
@@ -228,5 +238,5 @@ class Todo extends Entity {
 const success = await Todo.archiveAllDone(true);
 
 let todo = new Todo();
-const success = await todo.archive();
+const success = await todo.$archive();
 ```
