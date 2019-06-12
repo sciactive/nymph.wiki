@@ -100,4 +100,4 @@ let unsubscribe = () => {
 };
 ```
 
-> :warning: Warning: Subscriptions can lead to resource leaks if left open. Be very careful to unsubscribe to every query you are no longer watching. (Don't worry if the user closes the connection, say, by closing the tab. The server will clean up terminated connections.)
+> :warning: Warning: Subscriptions can lead to resource leaks if left open. Take care to unsubscribe to every query you are no longer watching.
