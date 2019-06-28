@@ -115,6 +115,13 @@ await Nymph.saveEntity(entity);
 // or
 await Nymph.saveEntities(arrayOfEntities);
 
+// Save only the data that has changed.
+await entity.$patch();
+// or
+await Nymph.patchEntity(entity);
+// or
+await Nymph.patchEntities(arrayOfEntities);
+
 // Delete the entity.
 await entity.$delete();
 // or
