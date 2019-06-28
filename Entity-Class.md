@@ -109,7 +109,7 @@ $entity->delete();
 var entity = new MyEntityClass();
 
 // Save the entity.
-entity.$save().then(entity => console.log(entity));
+await entity.$save();
 // or
 await Nymph.saveEntity(entity);
 // or
